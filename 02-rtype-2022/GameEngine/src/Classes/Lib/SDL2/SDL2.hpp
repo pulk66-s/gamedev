@@ -6,7 +6,7 @@
     #include <SDL2/SDL.h>
     #include <iostream>
 
-class RT::GameEngine::Lib::SDL2::SDL2 {
+class RT::GE::Lib::SDL2::SDL2 {
     public:
         SDL2();
         ~SDL2();

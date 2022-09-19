@@ -1,6 +1,6 @@
 #include "Lib/SDL2/SDL2.hpp"
 
-namespace RT::GameEngine::Lib::SDL2
+namespace RT::GE::Lib::SDL2
 {
     SDL2::SDL2()
     {
