@@ -4,6 +4,7 @@
 namespace RT::GE::Utils {
     template <typename T>
     struct Vector2;
+    class JSON;
 };
 
 #endif

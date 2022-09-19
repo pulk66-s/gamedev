@@ -16,6 +16,7 @@ project(r-type_game-engine)
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} cmake)
 
 set(SDL2_DIR cmake)
+set(nlohmann_json_DIR cmake)
 # set(SDL2_image_DIR cmake)
 # set(SDL2_ttf_DIR cmake)
 # set(SDL2_mixer_DIR cmake)
@@ -25,12 +26,15 @@ find_package(SDL2 REQUIRED)
 # find_package(SDL2_ttf REQUIRED)
 # find_package(SDL2_mixer REQUIRED)
 # find_package(SDL2_net REQUIRED)
+find_package(nlohmann_json REQUIRED)
 include_directories(${SDL2_INCLUDE_DIRS})
+include_directories(${nlohmann_json_DIR_INCLUDE_DIRS})
 # ${SDL2_IMAGE_INCLUDE_DIRS} ${SDL2_TTF_INCLUDE_DIRS} ${SDL2_MIXER_INCLUDE_DIRS} ${SDL2_NET_INCLUDE_DIRS})
 
 set(SRC
     src/main.cpp
     src/Classes/Lib/SDL2/SDL2.cpp
+    src/Classes/Utils/JSON.cpp
 )
 
 include_directories("src/Classes")
@@ -48,6 +52,7 @@ set_target_properties(${PROJECT_NAME} PROPERTIES CXX_STANDARD 17)
 target_link_libraries(
     ${PROJECT_NAME}
     PUBLIC SDL2
+    PUBLIC nlohmann_json::nlohmann_json
     # ${SDL2_IMAGE_LIBRARIES}
     # ${SDL2_TTF_LIBRARIES}
     # ${SDL2_MIXER_LIBRARIES}
