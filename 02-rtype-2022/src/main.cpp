@@ -5,10 +5,11 @@
 ** main
 */
 
-#include "SDL.h" 
+#include "main.hpp" 
 
-int main(int argc, char *argv[])
+int main(void)
 {
+  SDL_SetMainReady();
   SDL_Init(SDL_INIT_VIDEO);
 
   SDL_Window *window = SDL_CreateWindow(

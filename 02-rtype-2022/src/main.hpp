@@ -8,7 +8,7 @@
 #ifndef MAIN_HPP_
 #define MAIN_HPP_
 
+#define SDL_MAIN_HANDLED
 #include <SDL.h>
-
 
 #endif /* !MAIN_HPP_ */
