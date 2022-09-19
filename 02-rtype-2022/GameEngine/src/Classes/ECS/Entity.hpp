@@ -25,6 +25,9 @@ class RT::GE::ECS::Entity {
     };
 };
 
-std::ostream &operator<<(std::ostream &os, const RT::GE::ECS::Entity &entity);
+inline std::ostream &operator<<(std::ostream &os, const RT::GE::ECS::Entity &entity) {
+    os << "Entity " << entity.getId() << " " << entity.getName();
+    return (os);
+}
 
 #endif

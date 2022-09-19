@@ -155,7 +155,7 @@ struct RT::GE::Utils::Vector2 {
 
 };
 
-std::ostream &operator<<(std::ostream &os, const RT::GE::Utils::Vector2<int> &vector) {
+inline std::ostream &operator<<(std::ostream &os, const RT::GE::Utils::Vector2<int> &vector) {
     os << "Vector2<int>(" << vector.x << ", " << vector.y << ")";
     return os;
 }

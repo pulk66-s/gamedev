@@ -1,10 +1,5 @@
 #include "ECS/Entity.hpp"
 
-std::ostream &operator<<(std::ostream &os, const RT::GE::ECS::Entity &entity) {
-    os << "Entity " << entity.getId() << " " << entity.getName();
-    return (os);
-}
-
 namespace RT::GE::ECS {
 
     std::size_t Entity::lastId = 0;

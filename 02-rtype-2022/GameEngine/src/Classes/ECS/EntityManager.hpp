@@ -4,6 +4,7 @@
     #include "ECSNamespace.hpp"
     #include "ECS/Entity.hpp"
     #include "Utils/JSON.hpp"
+    #include "Utils/Vector2.hpp"
 
     #include <unordered_set>
     #include <string>
@@ -16,8 +17,8 @@ class RT::GE::ECS::EntityManager {
     std::unordered_set<Entity, Entity::HashFunction> entities;
 
     public:
-    EntityManager();
-    Entity createEntity(std::string name);
+    EntityManager(ComponentManager &componentManager);
+    Entity createEntity(std::string name, ComponentManager &componentManager);
 
 };
 

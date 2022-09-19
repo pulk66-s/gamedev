@@ -4,6 +4,10 @@
 namespace RT::GE::ECS {
     class Entity;
     class EntityManager;
+    class ComponentManager;
+    namespace Components {
+        struct Position;
+    };
 };
 
 #endif

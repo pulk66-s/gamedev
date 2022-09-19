@@ -37,6 +37,7 @@ set(SRC
     src/Classes/Utils/JSON.cpp
     src/Classes/ECS/Entity.cpp
     src/Classes/ECS/EntityManager.cpp
+    src/Classes/ECS/ComponentManager.cpp
 )
 
 include_directories("src/Classes")

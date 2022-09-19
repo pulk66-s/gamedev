@@ -2,10 +2,10 @@
 
 namespace RT::GE::ECS {
 
-    EntityManager::EntityManager() {
+    EntityManager::EntityManager(ComponentManager &componentManager) {
         const std::string objectPath = "assets/object";
         for (const auto &entry : std::filesystem::directory_iterator(objectPath)) {
-            this->entities.insert(this->createEntity(entry.path()));
+            this->entities.insert(this->createEntity(entry.path(), componentManager));
         }
         std::cout << "ENTITIES CREATED : " << this->entities.size() << std::endl;
         for (Entity entity : this->entities) {
@@ -13,9 +13,13 @@ namespace RT::GE::ECS {
         }
     }
 
-    Entity EntityManager::createEntity(std::string name) {
+    Entity EntityManager::createEntity(std::string name, ComponentManager &componentManager) {
         Utils::JSON json(name);
         Entity entity(json.getData()["name"]);
+        if (json.getData()["pos"] != nullptr) {
+            Utils::Vector2<int> pos(json.getData()["pos"]["x"], json.getData()["pos"]["y"]);
+            std::cout << "POS : " << pos << std::endl;
+        }
         return (entity);
     }
 
