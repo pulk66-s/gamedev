@@ -35,6 +35,7 @@ set(SRC
     src/main.cpp
     src/Classes/Lib/SDL2/SDL2.cpp
     src/Classes/Utils/JSON.cpp
+    src/Classes/ECS/Entity.cpp
 )
 
 include_directories("src/Classes")
