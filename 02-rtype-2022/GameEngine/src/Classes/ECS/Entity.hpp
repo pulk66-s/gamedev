@@ -3,6 +3,7 @@
 
     #include "ECSNamespace.hpp"
     #include <string>
+    #include <sstream>
 
 class RT::GE::ECS::Entity {
 
@@ -13,6 +14,17 @@ class RT::GE::ECS::Entity {
 
     public:
     Entity(std::string name="Unknown");
+    std::string getName() const;
+    std::size_t getId() const;
+
+    bool operator==(const Entity& otherEntity) const;
+    struct HashFunction {
+        std::size_t operator()(const Entity& entity) const {
+            return (std::hash<std::size_t>()(entity.id));
+        };
+    };
 };
+
+std::ostream &operator<<(std::ostream &os, const RT::GE::ECS::Entity &entity);
 
 #endif

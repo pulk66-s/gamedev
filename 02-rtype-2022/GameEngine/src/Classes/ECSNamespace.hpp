@@ -3,6 +3,7 @@
 
 namespace RT::GE::ECS {
     class Entity;
+    class EntityManager;
 };
 
 #endif
