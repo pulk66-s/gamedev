@@ -34,6 +34,9 @@ include_directories(${nlohmann_json_DIR_INCLUDE_DIRS})
 set(SRC
     src/main.cpp
     src/Classes/Lib/SDL2/SDL2.cpp
+    src/Classes/Lib/SDL2/Renderer.cpp
+    src/Classes/Lib/SDL2/Window.cpp
+    src/Classes/Lib/SDL2/Event.cpp
     src/Classes/Utils/JSON.cpp
     src/Classes/ECS/Entity.cpp
     src/Classes/ECS/EntityManager.cpp

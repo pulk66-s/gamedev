@@ -4,6 +4,9 @@
     #include <iostream>
 
     #include "Lib/SDL2/SDL2.hpp"
+    #include "Lib/SDL2/Window.hpp"
+    #include "Lib/SDL2/Renderer.hpp"
+    #include "Lib/SDL2/Event.hpp"
     #include "ECS/EntityManager.hpp"
     #include "ECS/ComponentManager.hpp"
 
