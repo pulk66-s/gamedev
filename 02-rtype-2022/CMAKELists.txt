@@ -1,0 +1,39 @@
+cmake_minimum_required(VERSION 3.11)
+
+# set the project name
+project(r-type_client)
+
+set(Boost_USE_STATIC_LIBS OFF)
+set(Boost_USE_MULTITHREADED ON)
+set(Boost_USE_STATIC_RUNTIME OFF)
+if (Win32)
+    set(Boost_INCLUDE_DIR "C:/Program Files/boost/boost_1_79_0")
+    set(BOOST_LIBRARYDIR "C:/Program Files/boost/boost_1_79_0/libs")
+endif (WIN32)
+
+find_package(Boost COMPONENTS system filesystem)
+
+set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_SOURCE_DIR}/cmake/")
+# set (raylib_DIR cmake)
+# FIND_PACKAGE(SDL2 REQUIRED)
+find_package(SDL2 REQUIRED)
+
+set(SRC
+    src/main.cpp
+)
+
+add_executable(${PROJECT_NAME} ${SRC})
+if (WIN32)
+    target_include_directories(${PROJECT_NAME} PUBLIC "C:/Program Files/boost/boost_1_79_0")
+endif (WIN32)
+target_include_directories(${PROJECT_NAME} PUBLIC ./src)
+set_target_properties(${PROJECT_NAME} PROPERTIES CXX_STANDARD 17)
+
+target_link_libraries(
+    SDL2Test ${SDL2_LIBRARIES}
+    ${PROJECT_NAME}
+    ${Boost_FILESYSTEM_LIBRARY}
+)
+
+
+# Do : cd build ; cmake ../; make ; ./indie
