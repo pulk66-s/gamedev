@@ -6,6 +6,14 @@ namespace RT::GE::Lib::SDL2 {
     class Window;
     class Renderer;
     class Event;
+    namespace Graphic {
+        class Image;
+        class SpriteManager;
+        class SpriteSheet;
+        class Surface;
+        class Text;
+        class Texture;
+    };
 };
 
 #endif

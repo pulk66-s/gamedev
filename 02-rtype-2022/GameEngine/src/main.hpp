@@ -7,6 +7,10 @@
     #include "Lib/SDL2/Window.hpp"
     #include "Lib/SDL2/Renderer.hpp"
     #include "Lib/SDL2/Event.hpp"
+    #include "Lib/SDL2/Graphic/Text.hpp"
+    #include "Lib/SDL2/Graphic/SpriteSheet.hpp"
+    #include "Lib/SDL2/Graphic/SpriteManager.hpp"
+    #include "Utils/Vector2.hpp"
     #include "ECS/EntityManager.hpp"
     #include "ECS/ComponentManager.hpp"
 

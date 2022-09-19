@@ -15,15 +15,17 @@ project(r-type_game-engine)
 
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} cmake)
 
+INCLUDE(FindPkgConfig)
+
+PKG_SEARCH_MODULE(SDL2 REQUIRED sdl2)
+PKG_SEARCH_MODULE(SDL2_IMAGE REQUIRED SDL2_image)
+PKG_SEARCH_MODULE(SDL2_TTF REQUIRED SDL2_ttf)
+
 set(SDL2_DIR cmake)
 set(nlohmann_json_DIR cmake)
-# set(SDL2_image_DIR cmake)
-# set(SDL2_ttf_DIR cmake)
 # set(SDL2_mixer_DIR cmake)
 # set(SDL2_net_DIR cmake)
-find_package(SDL2 REQUIRED)
-# find_package(SDL2_image REQUIRED)
-# find_package(SDL2_ttf REQUIRED)
+# find_package(SDL2 REQUIRED)
 # find_package(SDL2_mixer REQUIRED)
 # find_package(SDL2_net REQUIRED)
 find_package(nlohmann_json REQUIRED)
@@ -37,6 +39,12 @@ set(SRC
     src/Classes/Lib/SDL2/Renderer.cpp
     src/Classes/Lib/SDL2/Window.cpp
     src/Classes/Lib/SDL2/Event.cpp
+    src/Classes/Lib/SDL2/Graphic/Image.cpp
+    src/Classes/Lib/SDL2/Graphic/SpriteManager.cpp
+    src/Classes/Lib/SDL2/Graphic/SpriteSheet.cpp
+    src/Classes/Lib/SDL2/Graphic/Surface.cpp
+    src/Classes/Lib/SDL2/Graphic/Text.cpp
+    src/Classes/Lib/SDL2/Graphic/Texture.cpp
     src/Classes/Utils/JSON.cpp
     src/Classes/ECS/Entity.cpp
     src/Classes/ECS/EntityManager.cpp
@@ -59,8 +67,8 @@ target_link_libraries(
     ${PROJECT_NAME}
     PUBLIC SDL2
     PUBLIC nlohmann_json::nlohmann_json
-    # ${SDL2_IMAGE_LIBRARIES}
-    # ${SDL2_TTF_LIBRARIES}
+    ${SDL2_IMAGE_LIBRARIES}
+    ${SDL2_TTF_LIBRARIES}
     # ${SDL2_MIXER_LIBRARIES}
     # ${SDL2_NET_LIBRARIES}
 )
