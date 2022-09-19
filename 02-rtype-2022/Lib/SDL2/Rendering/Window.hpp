@@ -3,7 +3,7 @@
 
     #include "RenderingNamespace.hpp"
 
-class SDL2::Rendering::Window {
+extern class SDL2::Rendering::Window {
     private:
     SDL_Window *window;
 

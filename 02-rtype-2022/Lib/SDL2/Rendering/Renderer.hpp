@@ -6,7 +6,7 @@
 #include <SDL2/SDL.h>
 #include <iostream>
 
-class SDL2::Rendering::Renderer {
+extern class SDL2::Rendering::Renderer {
 
     public:
     Renderer::Renderer(SDL2::Rendering::Window &window, int index, Uint32 flags)
