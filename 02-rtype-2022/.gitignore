@@ -1,0 +1,7 @@
+build/*
+.vscode
+.DS_Store
+!build/.gitkeep
+.vs
+out
+r-type_client
