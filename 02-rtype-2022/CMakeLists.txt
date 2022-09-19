@@ -3,28 +3,30 @@ cmake_minimum_required(VERSION 3.11)
 # set the project name
 project(r-type_client)
 
-set(Boost_USE_STATIC_LIBS OFF)
-set(Boost_USE_MULTITHREADED ON)
-set(Boost_USE_STATIC_RUNTIME OFF)
-if (Win32)
-    set(Boost_INCLUDE_DIR "C:/Program Files/boost/boost_1_79_0")
-    set(BOOST_LIBRARYDIR "C:/Program Files/boost/boost_1_79_0/libs")
-endif (WIN32)
+# set(Boost_USE_STATIC_LIBS OFF)
+# set(Boost_USE_MULTITHREADED ON)
+# set(Boost_USE_STATIC_RUNTIME OFF)
+# if (Win32)
+#     set(Boost_INCLUDE_DIR "C:/Program Files/boost/boost_1_79_0")
+#     set(BOOST_LIBRARYDIR "C:/Program Files/boost/boost_1_79_0/libs")
+# endif (WIN32)
 
-find_package(Boost COMPONENTS system filesystem)
+# find_package(Boost COMPONENTS system filesystem)
 
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} cmake)
 
 set(SDL2_DIR cmake)
-set(SDL2_image_DIR cmake)
-set(SDL2_ttf_DIR cmake)
-set(SDL2_mixer_DIR cmake)
-
+# set(SDL2_image_DIR cmake)
+# set(SDL2_ttf_DIR cmake)
+# set(SDL2_mixer_DIR cmake)
+# set(SDL2_net_DIR cmake)
 find_package(SDL2 REQUIRED)
-find_package(SDL2_image REQUIRED)
-find_package(SDL2_ttf REQUIRED)
-find_package(SDL2_mixer REQUIRED)
-include_directories(${SDL2_INCLUDE_DIRS} ${SDL2_IMAGE_INCLUDE_DIRS} ${SDL2_TTF_INCLUDE_DIRS} ${SDL2_MIXER_INCLUDE_DIRS})
+# find_package(SDL2_image REQUIRED)
+# find_package(SDL2_ttf REQUIRED)
+# find_package(SDL2_mixer REQUIRED)
+# find_package(SDL2_net REQUIRED)
+include_directories(${SDL2_INCLUDE_DIRS})
+# ${SDL2_IMAGE_INCLUDE_DIRS} ${SDL2_TTF_INCLUDE_DIRS} ${SDL2_MIXER_INCLUDE_DIRS} ${SDL2_NET_INCLUDE_DIRS})
 
 set(SRC
     src/main.cpp
@@ -32,10 +34,9 @@ set(SRC
 
 add_executable(${PROJECT_NAME} ${SRC})
 
-if (WIN32)
-    target_include_directories(${PROJECT_NAME} PUBLIC "C:/Program Files/boost/boost_1_79_0")
-endif (WIN32)
-
+# if (WIN32)
+#     target_include_directories(${PROJECT_NAME} PUBLIC "C:/Program Files/boost/boost_1_79_0")
+# endif (WIN32)
 
 target_include_directories(${PROJECT_NAME} PUBLIC ./src)
 
@@ -43,11 +44,11 @@ set_target_properties(${PROJECT_NAME} PROPERTIES CXX_STANDARD 17)
 
 target_link_libraries(
     ${PROJECT_NAME}
-    ${SDL2_LIBRARIES}
-    ${SDL2_IMAGE_LIBRARIES}
-    ${SDL2_TTF_LIBRARIES}
-    ${SDL2_MIXER_LIBRARIES}
-    ${Boost_FILESYSTEM_LIBRARY}
+    PUBLIC SDL2
+    # ${SDL2_IMAGE_LIBRARIES}
+    # ${SDL2_TTF_LIBRARIES}
+    # ${SDL2_MIXER_LIBRARIES}
+    # ${SDL2_NET_LIBRARIES}
 )
 
 # Do : cd build ; cmake ../; make ; ./indie
