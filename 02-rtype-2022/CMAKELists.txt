@@ -13,27 +13,36 @@ endif (WIN32)
 
 find_package(Boost COMPONENTS system filesystem)
 
-set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_SOURCE_DIR}/cmake/")
-# set (raylib_DIR cmake)
-# FIND_PACKAGE(SDL2 REQUIRED)
+set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} cmake)
+
 find_package(SDL2 REQUIRED)
+# find_package(SDL2_image REQUIRED)
+include_directories(${SDL2_INCLUDE_DIRS})
+#${SDL2_IMAGE_INCLUDE_DIRS})
+
+
+
 
 set(SRC
     src/main.cpp
 )
 
 add_executable(${PROJECT_NAME} ${SRC})
+
 if (WIN32)
     target_include_directories(${PROJECT_NAME} PUBLIC "C:/Program Files/boost/boost_1_79_0")
 endif (WIN32)
+
+
 target_include_directories(${PROJECT_NAME} PUBLIC ./src)
+
 set_target_properties(${PROJECT_NAME} PROPERTIES CXX_STANDARD 17)
 
 target_link_libraries(
-    SDL2Test ${SDL2_LIBRARIES}
     ${PROJECT_NAME}
+    ${SDL2_LIBRARIES}
+    # ${SDL2_IMAGE_LIBRARIES}
     ${Boost_FILESYSTEM_LIBRARY}
 )
-
 
 # Do : cd build ; cmake ../; make ; ./indie
