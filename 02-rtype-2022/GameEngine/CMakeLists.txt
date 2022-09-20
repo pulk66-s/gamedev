@@ -10,13 +10,20 @@ INCLUDE(FindPkgConfig)
 PKG_SEARCH_MODULE(SDL2 REQUIRED sdl2)
 PKG_SEARCH_MODULE(SDL2_IMAGE REQUIRED SDL2_image)
 PKG_SEARCH_MODULE(SDL2_TTF REQUIRED SDL2_ttf)
+PKG_SEARCH_MODULE(SDL2_MIXER REQUIRED SDL2_mixer)
+PKG_SEARCH_MODULE(SDL2_NET REQUIRED SDL2_net)
+
+set (CMAKE_CXX_FLAGS "-lstdc++fs -std=c++17")
 
 set(nlohmann_json_DIR cmake)
 find_package(nlohmann_json REQUIRED)
-include_directories(${nlohmann_json_DIR_INCLUDE_DIRS})
 
-set(SRC
-    src/main.cpp
+include_directories(${SDL2_INCLUDE_DIRS} ${SDL2_IMAGE_INCLUDE_DIRS} ${SDL2_TTF_INCLUDE_DIRS} ${SDL2_MIXER_INCLUDE_DIRS} ${SDL2_NET_INCLUDE_DIRS} ${nlohmann_json_INCLUDE_DIRS} ${nlohmann_json_SOURCE_DIR}/include)
+include_directories("src/Classes")
+
+link_libraries(${SDL2_LIBRARIES} ${SDL2_IMAGE_LIBRARIES} ${SDL2_TTF_LIBRARIES} ${SDL2_MIXER_LIBRARIES} ${SDL2_NET_LIBRARIES} ${nlohmann_json_LIBRARIES})
+
+add_library(GameEngine SHARED
     src/Classes/Lib/SDL2/SDL2.cpp
     src/Classes/Lib/SDL2/Renderer.cpp
     src/Classes/Lib/SDL2/Window.cpp
@@ -33,23 +40,7 @@ set(SRC
     src/Classes/ECS/ComponentManager.cpp
     src/Classes/ECS/Components/AComponent.cpp
     src/Classes/ECS/Components/Position.cpp
-    src/Classes/ECS/Components/SpriteSheet.cpp
-)
+    src/Classes/ECS/Components/SpriteSheet.cpp)
 
-include_directories("src/Classes")
-
-add_executable(${PROJECT_NAME} ${SRC})
-
-target_include_directories(${PROJECT_NAME} PUBLIC ./src)
-
-set_target_properties(${PROJECT_NAME} PROPERTIES CXX_STANDARD 17)
-
-target_link_libraries(
-    ${PROJECT_NAME}
-    PUBLIC SDL2
-    PUBLIC nlohmann_json::nlohmann_json
-    ${SDL2_IMAGE_LIBRARIES}
-    ${SDL2_TTF_LIBRARIES}
-)
 
 # Do : cd build ; cmake ../; make ; ./indie
