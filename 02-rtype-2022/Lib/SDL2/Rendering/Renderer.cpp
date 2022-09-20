@@ -11,7 +11,7 @@ namespace SDL2::Rendering {
             exit(1);
         }
     }
-    
+
     Renderer::~Renderer()
     {
         SDL_DestroyRenderer(this->renderer);

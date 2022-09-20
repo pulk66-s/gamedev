@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2022
+** B-CPP-500-MPL-5-1-rtype-hugo.marrasse
+** File description:
+** ComponentManager.hpp
+*/
+
 #ifndef __RT_GE_ECS_COMPONENT_MANAGER_HPP__
     #define __RT_GE_ECS_COMPONENT_MANAGER_HPP__
 
@@ -8,7 +15,6 @@
     #include <unordered_map>
 
 class RT::GE::ECS::ComponentManager {
-
     private:
     std::unordered_map<Entity, Components::Position, Entity::HashFunction> positions;
 
