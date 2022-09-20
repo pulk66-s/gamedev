@@ -5,3 +5,4 @@ build/*
 .vs
 out
 r-type_client
+r-type_server
