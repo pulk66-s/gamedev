@@ -35,7 +35,7 @@ buildclient() {
     cd build
     cmake ../
     make
-    cp r-type_client ../ 
+    cp r-type_client ../../ 
     cd ../../
 }
 
@@ -45,7 +45,7 @@ buildserver() {
     cd build
     cmake ../
     make
-    cp r-type_server ../ 
+    cp r-type_server ../../
     cd ../../
 }
 
