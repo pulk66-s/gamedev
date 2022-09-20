@@ -39,8 +39,6 @@ class RT::GE::ECS::ComponentManager {
     std::unordered_map<Entity, Components::AComponent, Entity::HashFunction> &getComponents() {
         return (components[std::type_index(typeid(T))]);
     }
-
-    void draw();
 };
 
 #endif

@@ -13,7 +13,6 @@ int main()
     while (!event.isQuit()) {
         event.poll();
         renderer.clear(0, 0, 0, 255);
-        componentManager.draw();
         renderer.render();
     }
     std::cout << "Hello World!" << std::endl;
