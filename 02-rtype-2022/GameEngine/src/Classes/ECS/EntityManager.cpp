@@ -25,7 +25,7 @@ namespace RT::GE::ECS {
                     data["pos"]["y"]
                 )
             );
-            // TODO
+            this->componentManager.addComponent<Components::Position>(entity, position);
         }
         return (entity);
     }

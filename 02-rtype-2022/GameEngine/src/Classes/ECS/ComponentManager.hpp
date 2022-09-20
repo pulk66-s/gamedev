@@ -21,8 +21,18 @@ class RT::GE::ECS::ComponentManager {
 
     public:
     ComponentManager(Lib::SDL2::Renderer &renderer, Lib::SDL2::Graphic::SpriteManager &spriteManager);
-    // template<typename T>
-    // void resgisterComponent<T>();
+    template<typename T>
+    void registerComponent() {
+        components.insert(std::make_pair(std::type_index(typeid(T)), std::unordered_map<Entity, Components::AComponent, Entity::HashFunction>()));
+    }
+
+    template<typename T>
+    void addComponent(Entity entity, T component) {
+        if (components.find(std::type_index(typeid(T))) == components.end()) {
+            this->registerComponent<T>();
+        }
+        components[std::type_index(typeid(T))].insert(std::make_pair(entity, component));
+    }
 };
 
 #endif
