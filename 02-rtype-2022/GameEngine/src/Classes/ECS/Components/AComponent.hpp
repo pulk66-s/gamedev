@@ -3,6 +3,7 @@
 
     #include "ECSNamespace.hpp"
     #include <memory>
+    #include <string>
 
 class RT::GE::ECS::Components::AComponent {
 
