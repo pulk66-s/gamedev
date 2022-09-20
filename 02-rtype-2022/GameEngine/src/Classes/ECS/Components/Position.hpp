@@ -15,7 +15,9 @@ class RT::GE::ECS::Components::Position
     Position(Utils::Vector2<int> pos);
     Position(int x, int y);
     Position();
+    ~Position() {};
 
+    void test() {};
     Utils::Vector2<int> *operator->();
 };
 

@@ -5,6 +5,7 @@
     #include "ECS/Entity.hpp"
     #include "ECS/ComponentManager.hpp"
     #include "ECS/Components/Position.hpp"
+    #include "ECS/Components/SpriteSheet.hpp"
     #include "ECS/Components/Movable.hpp"
     #include "Utils/JSON.hpp"
     #include "Utils/Vector2.hpp"
@@ -20,12 +21,12 @@ class RT::GE::ECS::EntityManager {
     private:
     std::unordered_set<Entity, Entity::HashFunction> entities;
     ComponentManager &componentManager;
+    Lib::SDL2::Renderer &renderer;
+    Lib::SDL2::Graphic::SpriteManager &spriteManager;
 
     public:
-    EntityManager(ComponentManager &componentManager);
+    EntityManager(ComponentManager &componentManager, Lib::SDL2::Renderer &renderer, Lib::SDL2::Graphic::SpriteManager &spriteManager);
     Entity createEntity(std::string name);
-    void draw();
-    void update();
 
 };
 

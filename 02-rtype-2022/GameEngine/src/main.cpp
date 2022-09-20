@@ -7,14 +7,13 @@ int main()
     RT::GE::Lib::SDL2::Window window("GameEngine", 0, 0, 800, 600);
     RT::GE::Lib::SDL2::Renderer renderer(window, -1, SDL_RENDERER_ACCELERATED);
     RT::GE::ECS::ComponentManager componentManager(renderer, spriteManager);
-    RT::GE::ECS::EntityManager entityManager(componentManager);
+    RT::GE::ECS::EntityManager entityManager(componentManager, renderer, spriteManager);
     RT::GE::Lib::SDL2::Event event;
 
     while (!event.isQuit()) {
         event.poll();
-        entityManager.update();
         renderer.clear(0, 0, 0, 255);
-        entityManager.draw();
+        componentManager.draw();
         renderer.render();
     }
     std::cout << "Hello World!" << std::endl;

@@ -9,6 +9,7 @@ namespace RT::GE::Lib::SDL2::Graphic {
         this->texture = std::make_shared<Texture>(renderer, spriteManager, path);
         this->nbSprite = nbSprite;
         this->pos = pos;
+        std::cout << "pos: " << this->pos.x << " " << this->pos.y << std::endl;
         this->srcDim = this->texture->getDim() / nbSprite;
         std::cout << "texture dim " << this->texture->getDim() << std::endl;
         this->dim = dim;
@@ -19,7 +20,19 @@ namespace RT::GE::Lib::SDL2::Graphic {
     }
 
     void SpriteSheet::draw() {
+        std::cout << "draw" << std::endl;
+        std::cout << "draw 2" << std::endl;
+        std::cout << this->pos << std::endl;
+        std::cout << this->dim << std::endl;
         SDL_Rect rect = {this->pos.x, this->pos.y, this->dim.x, this->dim.y};
+        std::cout << "texture null -1" << std::endl;
+        if (this->texture == nullptr) {
+            std::cout << "texture null 0" << std::endl;
+        }
+        std::cout << "texture null 1" << std::endl;
+        if (this->texture->getTexture() == nullptr) {
+            std::cout << "texture null 2" << std::endl;
+        }
         SDL_RenderCopy(this->renderer.getRenderer(), this->texture->getTexture(), &this->src, &rect);
     }
 

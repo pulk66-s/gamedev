@@ -11,6 +11,9 @@ class RT::GE::ECS::Components::AComponent {
 
     public:
     AComponent(std::string name = "");
+    virtual ~AComponent() {};
+    virtual void test() = 0;
+    std::string getName() const;
 
 };
 

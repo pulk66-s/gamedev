@@ -5,8 +5,10 @@
     #include "Lib/SDL2/Graphic/SpriteSheet.hpp"
     #include "Lib/SDL2/Graphic/SpriteManager.hpp"
     #include "Lib/SDL2/Renderer.hpp"
+    #include "ECS/Components/AComponent.hpp"
 
-class RT::GE::ECS::Components::SpriteSheet {
+class RT::GE::ECS::Components::SpriteSheet
+ : public RT::GE::ECS::Components::AComponent {
 
     private:
     Lib::SDL2::Graphic::SpriteSheet spriteSheet;
@@ -20,8 +22,12 @@ class RT::GE::ECS::Components::SpriteSheet {
         Utils::Vector2<int> pos,
         Utils::Vector2<int> dim
     );
+    ~SpriteSheet() {};
+
+    void test() {};
     void draw();
     Lib::SDL2::Graphic::SpriteSheet getSpriteSheet() const;
+    void setIndex(Utils::Vector2<int> index);
 };
 
 #endif

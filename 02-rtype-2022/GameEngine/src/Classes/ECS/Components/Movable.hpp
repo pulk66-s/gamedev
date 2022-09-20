@@ -13,6 +13,9 @@ class RT::GE::ECS::Components::Movable
 
     public:
     Movable(Utils::Vector2<int> speed = Utils::Vector2<int>(0, 0));
+    ~Movable() {};
+
+    void test() {};
     Utils::Vector2<int> getSpeed() const;
     void setSpeed(Utils::Vector2<int> speed);
     void move(Utils::Vector2<int> &pos);

@@ -2,8 +2,8 @@
 
 namespace RT::GE::ECS {
 
-    EntityManager::EntityManager(ComponentManager &componentManager)
-    : componentManager(componentManager) {
+    EntityManager::EntityManager(ComponentManager &componentManager, Lib::SDL2::Renderer &renderer, Lib::SDL2::Graphic::SpriteManager &spriteManager)
+    : componentManager(componentManager), renderer(renderer), spriteManager(spriteManager) {
         const std::string objectPath = "assets/object";
         for (const auto &entry : std::filesystem::directory_iterator(objectPath)) {
             this->entities.insert(this->createEntity(entry.path()));
@@ -36,14 +36,31 @@ namespace RT::GE::ECS {
             );
             this->componentManager.addComponent<Components::Movable>(entity, Movable);
         }
+        if (data["sprite"] != nullptr) {
+            Components::SpriteSheet spriteSheet(
+                this->renderer,
+                this->spriteManager,
+                data["sprite"]["src"],
+                Utils::Vector2<int>(
+                    data["sprite"]["nbSprite"]["x"],
+                    data["sprite"]["nbSprite"]["y"]
+                ),
+                Utils::Vector2<int>(
+                    data["pos"]["x"],
+                    data["pos"]["y"]
+                ),
+                Utils::Vector2<int>(
+                    data["sprite"]["dim"]["x"],
+                    data["sprite"]["dim"]["y"]
+                )
+            );
+            spriteSheet.setIndex(Utils::Vector2<int>(
+                data["sprite"]["index"]["x"],
+                data["sprite"]["index"]["y"]
+            ));
+            this->componentManager.addComponent<Components::SpriteSheet>(entity, spriteSheet);
+        }
         return (entity);
-    }
-
-    void EntityManager::draw() {
-    }
-
-    void EntityManager::update() {
-
     }
 
 }
