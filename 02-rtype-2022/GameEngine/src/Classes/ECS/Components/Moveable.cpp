@@ -1,19 +1,19 @@
-#include "ECS/Components/Moveable.hpp"
+#include "ECS/Components/Movable.hpp"
 
 namespace RT::GE::ECS::Components {
 
-    Moveable::Moveable(Utils::Vector2<int> speed)
+    Movable::Movable(Utils::Vector2<int> speed)
     : speed(speed) {}
 
-    Utils::Vector2<int> Moveable::getSpeed() const {
+    Utils::Vector2<int> Movable::getSpeed() const {
         return this->speed;
     }
 
-    void Moveable::setSpeed(Utils::Vector2<int> speed) {
+    void Movable::setSpeed(Utils::Vector2<int> speed) {
         this->speed = speed;
     }
 
-    void Moveable::move(Utils::Vector2<int> &pos) {
+    void Movable::move(Utils::Vector2<int> &pos) {
         pos += this->speed;
     }
 

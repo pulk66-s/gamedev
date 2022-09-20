@@ -4,7 +4,7 @@
     #include "ECSNamespace.hpp"
     #include "ECS/Entity.hpp"
     #include "ECS/Components/Position.hpp"
-    #include "ECS/Components/Moveable.hpp"
+    #include "ECS/Components/Movable.hpp"
     #include "ECS/Components/AComponent.hpp"
     #include "ECS/Components/SpriteSheet.hpp"
     #include "Lib/SDL2/Graphic/SpriteManager.hpp"

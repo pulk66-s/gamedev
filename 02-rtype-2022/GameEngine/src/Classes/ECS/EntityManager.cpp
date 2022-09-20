@@ -28,13 +28,13 @@ namespace RT::GE::ECS {
             this->componentManager.addComponent<Components::Position>(entity, position);
         }
         if (data["speed"] != nullptr) {
-            Components::Moveable moveable(
+            Components::Movable Movable(
                 Utils::Vector2<int>(
                     data["speed"]["x"],
                     data["speed"]["y"]
                 )
             );
-            this->componentManager.addComponent<Components::Moveable>(entity, moveable);
+            this->componentManager.addComponent<Components::Movable>(entity, Movable);
         }
         return (entity);
     }
