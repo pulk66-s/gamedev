@@ -27,6 +27,15 @@ namespace RT::GE::ECS {
             );
             this->componentManager.addComponent<Components::Position>(entity, position);
         }
+        if (data["speed"] != nullptr) {
+            Components::Moveable moveable(
+                Utils::Vector2<int>(
+                    data["speed"]["x"],
+                    data["speed"]["y"]
+                )
+            );
+            this->componentManager.addComponent<Components::Moveable>(entity, moveable);
+        }
         return (entity);
     }
 

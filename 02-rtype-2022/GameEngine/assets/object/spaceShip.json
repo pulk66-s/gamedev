@@ -4,6 +4,10 @@
         "x": 0,
         "y": 10
     },
+    "speed": {
+        "x": 10,
+        "y": 0
+    },
     "sprite": {
         "src": "images/spaceShip.png",
         "dim": {

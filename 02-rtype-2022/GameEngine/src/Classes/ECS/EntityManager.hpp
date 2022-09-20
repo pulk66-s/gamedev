@@ -5,6 +5,7 @@
     #include "ECS/Entity.hpp"
     #include "ECS/ComponentManager.hpp"
     #include "ECS/Components/Position.hpp"
+    #include "ECS/Components/Moveable.hpp"
     #include "Utils/JSON.hpp"
     #include "Utils/Vector2.hpp"
 

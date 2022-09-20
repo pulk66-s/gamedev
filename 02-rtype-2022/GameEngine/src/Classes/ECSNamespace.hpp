@@ -9,6 +9,7 @@ namespace RT::GE::ECS {
         class AComponent;
         class Position;
         class SpriteSheet;
+        class Moveable;
     };
 };
 
