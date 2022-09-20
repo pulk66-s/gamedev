@@ -9,19 +9,21 @@
 
 namespace RT::GE::ECS::Systems {
 
-    void RenderSystem::init(/*list with all components*/)
+    void RenderSystem::init(ComponentManager &componentManager)
     {
 
     }
 
-    void RenderSystem::update(/*list with all components, componentManager*/)
+    void RenderSystem::update(ComponentManager &componentManager)
     {
-        /*
-        positions = componentManager.getComponents<Position>();
-        drawables = componentManager.getComponents<Drawable>();
-        for (int i = 0; i < positions.size(); i++) {
-            drawables[i].draw(positions[i]);
+        auto& positions = componentManager.getComponents<RT::GE::ECS::Components::Position>();
+        // auto& drawables = componentManager.getComponents<RT::GE::ECS::Components::Drawable>();
+
+        for (auto& position : positions) {
+            Entity entity = position.first;
+            // drawables[entity].draw(position.second);
         }
-        */
+
+
     }
 }

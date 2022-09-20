@@ -11,18 +11,40 @@
     #include "ECSNamespace.hpp"
     #include "ECS/Entity.hpp"
     #include "ECS/Components/Position.hpp"
+    #include "ECS/Components/Movable.hpp"
+    #include "ECS/Components/AComponent.hpp"
+    #include "ECS/Components/SpriteSheet.hpp"
+    #include "Lib/SDL2/Graphic/SpriteManager.hpp"
+    #include "Lib/SDL2/Renderer.hpp"
 
     #include <unordered_map>
+    #include <typeindex>
 
 class RT::GE::ECS::ComponentManager {
     private:
-    std::unordered_map<Entity, Components::Position, Entity::HashFunction> positions;
+    Lib::SDL2::Renderer &renderer;
+    Lib::SDL2::Graphic::SpriteManager &spriteManager;
+    std::unordered_map<std::type_index, std::unordered_map<Entity, Components::AComponent, Entity::HashFunction>> components;
 
     public:
-    void addPosition(Entity entity, Components::Position position);
-    void addPosition(Entity entity, int x, int y);
-    void addPosition(Entity entity, Utils::Vector2<int> pos);
+    ComponentManager(Lib::SDL2::Renderer &renderer, Lib::SDL2::Graphic::SpriteManager &spriteManager);
+    template<typename T>
+    void registerComponent() {
+        components.insert(std::make_pair(std::type_index(typeid(T)), std::unordered_map<Entity, Components::AComponent, Entity::HashFunction>()));
+    }
 
+    template<typename T>
+    void addComponent(Entity entity, T component) {
+        if (components.find(std::type_index(typeid(T))) == components.end()) {
+            this->registerComponent<T>();
+        }
+        components[std::type_index(typeid(T))].insert(std::make_pair(entity, component));
+    }
+
+    template <typename T>
+    std::unordered_map<Entity, Components::AComponent, Entity::HashFunction> &getComponents() {
+        return (components[std::type_index(typeid(T))]);
+    }
 };
 
 #endif

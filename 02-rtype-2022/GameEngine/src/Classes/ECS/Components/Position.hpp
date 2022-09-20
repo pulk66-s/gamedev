@@ -10,17 +10,20 @@
 
     #include "ECSNamespace.hpp"
     #include "Utils/Vector2.hpp"
+    #include "ECS/Components/AComponent.hpp"
 
-struct RT::GE::ECS::Components::Position {
+class RT::GE::ECS::Components::Position
+ : public RT::GE::ECS::Components::AComponent {
+
+    private:
     Utils::Vector2<int> pos;
 
-    Position(RT::GE::Utils::Vector2<int> pos) : pos(pos) {};
-    Position(int x, int y) : pos(x, y) {};
-    Position() : pos(0, 0) {};
+    public:
+    Position(Utils::Vector2<int> pos);
+    Position(int x, int y);
+    Position();
 
-    Utils::Vector2<int> *operator->() {
-        return &pos;
-    }
+    Utils::Vector2<int> *operator->();
 };
 
 #endif

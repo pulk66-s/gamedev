@@ -7,7 +7,10 @@ namespace RT::GE::ECS {
     class SystemManager;
     class ComponentManager;
     namespace Components {
-        struct Position;
+        class AComponent;
+        class Position;
+        class SpriteSheet;
+        class Movable;
     };
     namespace Systems {
         class ASystem;

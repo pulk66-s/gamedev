@@ -8,20 +8,20 @@
 #include "SystemManager.hpp"
 
 namespace RT::GE::ECS {
-    void SystemManager::init(/*list with all components*/)
+    void SystemManager::init(ComponentManager &componentManager)
     {
         for (auto& pair : this->_systems) {
             std::shared_ptr<Systems::ASystem> system = pair.second;
-            system->init(/*list with all components*/);
+            system->init(componentManager);
             std::cerr << pair.first.name() << " init" << std::endl;
         }
     }
 
-    void SystemManager::update(/*list with all components*/)
+    void SystemManager::update(ComponentManager &componentManager)
     {
         for (auto& pair : this->_systems) {
             std::shared_ptr<Systems::ASystem> system = pair.second;
-            system->update(/*list with all components*/);
+            system->update(componentManager);
             // std::cerr << pair.first.name() << " updated" << std::endl;
         }
     }

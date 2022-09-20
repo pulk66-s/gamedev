@@ -9,6 +9,7 @@
     #define __RT_GAMEENGINE_ECS_SYSTEMMANAGER_HPP__
 
     #include "Systems/ASystem.hpp"
+    #include "ComponentManager.hpp"
     #include <memory>
     #include <unordered_map>
     #include <algorithm>
@@ -43,8 +44,8 @@ class RT::GE::ECS::SystemManager {
             }
         };
 
-        void init(/*list with all components*/);
-        void update(/*list with all components*/);
+        void init(ComponentManager &componentManager);
+        void update(ComponentManager &componentManager);
 };
 
 #endif

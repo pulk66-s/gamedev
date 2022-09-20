@@ -10,9 +10,13 @@
 
     #include "ECSNamespace.hpp"
     #include "ECS/Entity.hpp"
+    #include "ECS/ComponentManager.hpp"
+    #include "ECS/Components/Position.hpp"
+    #include "ECS/Components/Movable.hpp"
     #include "Utils/JSON.hpp"
     #include "Utils/Vector2.hpp"
 
+    #include <nlohmann/json.hpp>
     #include <unordered_set>
     #include <string>
     #include <iostream>
@@ -22,10 +26,13 @@ class RT::GE::ECS::EntityManager {
 
     private:
     std::unordered_set<Entity, Entity::HashFunction> entities;
+    ComponentManager &componentManager;
 
     public:
     EntityManager(ComponentManager &componentManager);
-    Entity createEntity(std::string name, ComponentManager &componentManager);
+    Entity createEntity(std::string name);
+    void draw();
+    void update();
 
 };
 

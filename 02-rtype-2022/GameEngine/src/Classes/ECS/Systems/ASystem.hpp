@@ -9,12 +9,13 @@
     #define __RT_GAMEENGINE_ECS_ASYSTEM_HPP__
 
     #include "ECSNamespace.hpp"
+    #include "ECS/ComponentManager.hpp"
 
 class RT::GE::ECS::Systems::ASystem {
     public:
         ASystem() {};
-        virtual void init(/*list with all components*/) {};
-        virtual void update(/*list with all components*/) {};
+        virtual void init(ComponentManager &componentManager) {};
+        virtual void update(ComponentManager &componentManager) {};
 };
 
 #endif

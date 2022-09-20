@@ -9,16 +9,7 @@
 
 namespace RT::GE::ECS {
 
-    void ComponentManager::addPosition(Entity entity, Components::Position position) {
-        this->positions[entity] = position;
-    }
-
-    void ComponentManager::addPosition(Entity entity, int x, int y) {
-        this->positions[entity] = Components::Position(x, y);
-    }
-
-    void ComponentManager::addPosition(Entity entity, Utils::Vector2<int> pos) {
-        this->positions[entity] = Components::Position(pos);
-    }
+    ComponentManager::ComponentManager(Lib::SDL2::Renderer &renderer, Lib::SDL2::Graphic::SpriteManager &spriteManager)
+    : renderer(renderer), spriteManager(spriteManager) {}
 
 }
