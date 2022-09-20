@@ -21,8 +21,8 @@ class RT::GE::ECS::ComponentManager {
 
     public:
     ComponentManager(Lib::SDL2::Renderer &renderer, Lib::SDL2::Graphic::SpriteManager &spriteManager);
-    template<typename T>
-    void resgisterComponent<T>();
+    // template<typename T>
+    // void resgisterComponent<T>();
 };
 
 #endif
