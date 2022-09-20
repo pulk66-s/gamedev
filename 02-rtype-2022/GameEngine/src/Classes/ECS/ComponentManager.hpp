@@ -34,6 +34,11 @@ class RT::GE::ECS::ComponentManager {
         }
         components[std::type_index(typeid(T))].insert(std::make_pair(entity, component));
     }
+
+    template <typename T>
+    std::unordered_map<Entity, Components::AComponent, Entity::HashFunction> &getComponents() {
+        return (components[std::type_index(typeid(T))]);
+    }
 };
 
 #endif
