@@ -6,6 +6,7 @@ namespace RT::GE::ECS {
     class EntityManager;
     class ComponentManager;
     namespace Components {
+        class AComponent;
         class Position;
         class SpriteSheet;
     };

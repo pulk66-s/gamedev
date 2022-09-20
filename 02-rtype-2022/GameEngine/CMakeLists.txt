@@ -49,6 +49,7 @@ set(SRC
     src/Classes/ECS/Entity.cpp
     src/Classes/ECS/EntityManager.cpp
     src/Classes/ECS/ComponentManager.cpp
+    src/Classes/ECS/Components/AComponent.cpp
     src/Classes/ECS/Components/Position.cpp
     src/Classes/ECS/Components/SpriteSheet.cpp
 )
