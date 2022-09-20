@@ -9,16 +9,12 @@
     #define __RT_GAMEENGINE_ECS_ASYSTEM_HPP__
 
     #include "ECSNamespace.hpp"
-    #include "ECS/Entity.hpp"
 
 class RT::GE::ECS::Systems::ASystem {
-    private:
-        Entity _entity;
-
     public:
-        ASystem(Entity entity): _entity(entity) {};
-        virtual void init(/*list with all components*/);
-        virtual void update(/*list with all components*/);
+        ASystem() {};
+        virtual void init(/*list with all components*/) {};
+        virtual void update(/*list with all components*/) {};
 };
 
 #endif

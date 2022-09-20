@@ -11,26 +11,36 @@
     #include "Systems/ASystem.hpp"
     #include <memory>
     #include <unordered_map>
-    #include <vector>
     #include <algorithm>
+    #include <iostream>
+    #include <typeindex>
 
 class RT::GE::ECS::SystemManager {
     private:
-        std::vector<Systems::ASystem> _systems;
+        std::unordered_map<std::type_index, std::shared_ptr<Systems::ASystem>> _systems;
 
     public:
         template <typename SystemType>
         void addSystem() {
-            if (std::find(myVector.begin(), myVector.end(), SystemType) != this->_systems.end()) {
-                std::error << "System already exists" << std::endl;
+            std::type_index systemType = std::type_index(typeid(SystemType));
+
+            if (this->_systems.find(systemType) != this->_systems.end()) {
+                std::cerr << "System already exists" << std::endl;
             } else {
-                this->_systems.push_back(SystemType());
+                std::shared_ptr system = std::make_shared<SystemType>();
+                this->_systems[systemType] = system;
             }
         }
 
         template <typename SystemType>
         void removeSystem() {
-            this->_systems.erase(std::remove(this->_systems.begin(), this->_systems.end(), SystemType), this->_systems.end());
+            std::type_index systemType = std::type_index(typeid(SystemType));
+
+            if (this->_systems.find(systemType) != this->_systems.end()) {
+                this->_systems.erase(systemType);
+            } else {
+                std::cerr << "System doesn't exist" << std::endl;
+            }
         };
 
         void init(/*list with all components*/);

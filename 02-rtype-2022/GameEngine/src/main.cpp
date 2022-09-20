@@ -22,13 +22,21 @@ int main()
     );
     spriteSheet.setIndex(RT::GE::Utils::Vector2<int>(3, 1));
 
+    RT::GE::ECS::SystemManager systemManager;
+    systemManager.addSystem<RT::GE::ECS::Systems::RenderSystem>();
+    systemManager.addSystem<RT::GE::ECS::Systems::RenderSystem>();
+    systemManager.init();
+
     while (!event.isQuit()) {
+        systemManager.update();
         event.poll();
         renderer.clear(0, 0, 0, 255);
         text.draw();
         spriteSheet.draw();
         renderer.render();
     }
+    systemManager.removeSystem<RT::GE::ECS::Systems::RenderSystem>();
+    systemManager.removeSystem<RT::GE::ECS::Systems::RenderSystem>();
     std::cout << "Hello World!" << std::endl;
     return (0);
 }

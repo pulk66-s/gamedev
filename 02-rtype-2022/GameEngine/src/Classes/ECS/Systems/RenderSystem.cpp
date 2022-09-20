@@ -8,16 +8,17 @@
 #include "RenderSystem.hpp"
 
 namespace RT::GE::ECS::Systems {
+
     void RenderSystem::init(/*list with all components*/)
     {
 
     }
 
-    void RenderSystem::update(/*list with all components*/)
+    void RenderSystem::update(/*list with all components, componentManager*/)
     {
         /*
-        positions= getComponents<Position>();
-        drawables = getComponents<Drawable>();
+        positions = componentManager.getComponents<Position>();
+        drawables = componentManager.getComponents<Drawable>();
         for (int i = 0; i < positions.size(); i++) {
             drawables[i].draw(positions[i]);
         }

@@ -49,6 +49,8 @@ set(SRC
     src/Classes/ECS/Entity.cpp
     src/Classes/ECS/EntityManager.cpp
     src/Classes/ECS/ComponentManager.cpp
+    src/Classes/ECS/SystemManager.cpp
+    src/Classes/ECS/Systems/RenderSystem.cpp
 )
 
 include_directories("src/Classes")

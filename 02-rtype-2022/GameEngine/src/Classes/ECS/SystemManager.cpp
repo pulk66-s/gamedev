@@ -10,15 +10,19 @@
 namespace RT::GE::ECS {
     void SystemManager::init(/*list with all components*/)
     {
-        for (int i = 0; i < this->_systems.size(); i++) {
-            this->_systems[i].init(/*list with all components*/);
+        for (auto& pair : this->_systems) {
+            std::shared_ptr<Systems::ASystem> system = pair.second;
+            system->init(/*list with all components*/);
+            std::cerr << pair.first.name() << " init" << std::endl;
         }
     }
 
     void SystemManager::update(/*list with all components*/)
     {
-        for (int i = 0; i < this->_systems.size(); i++) {
-            this->_systems[i].update(/*list with all components*/);
+        for (auto& pair : this->_systems) {
+            std::shared_ptr<Systems::ASystem> system = pair.second;
+            system->update(/*list with all components*/);
+            // std::cerr << pair.first.name() << " updated" << std::endl;
         }
     }
 }

@@ -10,8 +10,9 @@
 
     #include "ASystem.hpp"
 
-class RT::GE::ECS::Systems::RenderSystem {
+class RT::GE::ECS::Systems::RenderSystem : public ASystem {
     public:
+        RenderSystem() {};
         void init(/*list with all components*/);
         void update(/*list with all components*/);
 };
