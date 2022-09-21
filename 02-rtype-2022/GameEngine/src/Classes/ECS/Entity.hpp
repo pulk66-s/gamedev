@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2022
+** B-CPP-500-MPL-5-1-rtype-hugo.marrasse
+** File description:
+** Entity.hpp
+*/
+
 #ifndef __RT_GAMEENGINE_ECS_ENTITY_HPP__
     #define __RT_GAMEENGINE_ECS_ENTITY_HPP__
 

@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2022
+** B-CPP-500-MPL-5-1-rtype-hugo.marrasse
+** File description:
+** EntityManager.cpp
+*/
+
 #include "ECS/EntityManager.hpp"
 
 namespace RT::GE::ECS {
@@ -25,7 +32,16 @@ namespace RT::GE::ECS {
                     data["pos"]["y"]
                 )
             );
-            // TODO
+            this->componentManager.addComponent<Components::Position>(entity, position);
+        }
+        if (data["speed"] != nullptr) {
+            Components::Movable Movable(
+                Utils::Vector2<int>(
+                    data["speed"]["x"],
+                    data["speed"]["y"]
+                )
+            );
+            this->componentManager.addComponent<Components::Movable>(entity, Movable);
         }
         return (entity);
     }

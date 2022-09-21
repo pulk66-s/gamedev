@@ -38,7 +38,10 @@ add_library(GameEngine SHARED
     src/Classes/ECS/Entity.cpp
     src/Classes/ECS/EntityManager.cpp
     src/Classes/ECS/ComponentManager.cpp
+    src/Classes/ECS/SystemManager.cpp
+    src/Classes/ECS/Systems/RenderSystem.cpp
     src/Classes/ECS/Components/AComponent.cpp
+    src/Classes/ECS/Components/Movable.cpp
     src/Classes/ECS/Components/Position.cpp
     src/Classes/ECS/Components/SpriteSheet.cpp)
 

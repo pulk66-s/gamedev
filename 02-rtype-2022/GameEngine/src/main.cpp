@@ -10,13 +10,21 @@ int main()
     RT::GE::ECS::EntityManager entityManager(componentManager);
     RT::GE::Lib::SDL2::Event event;
 
+    RT::GE::ECS::SystemManager systemManager;
+    systemManager.addSystem<RT::GE::ECS::Systems::RenderSystem>();
+    systemManager.addSystem<RT::GE::ECS::Systems::RenderSystem>();
+    systemManager.init(componentManager);
+
     while (!event.isQuit()) {
+        systemManager.update(componentManager);
         event.poll();
         entityManager.update();
         renderer.clear(0, 0, 0, 255);
         entityManager.draw();
         renderer.render();
     }
+    systemManager.removeSystem<RT::GE::ECS::Systems::RenderSystem>();
+    systemManager.removeSystem<RT::GE::ECS::Systems::RenderSystem>();
     std::cout << "Hello World!" << std::endl;
     return (0);
 }

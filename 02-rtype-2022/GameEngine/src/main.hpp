@@ -13,5 +13,7 @@
     #include "Utils/Vector2.hpp"
     #include "ECS/EntityManager.hpp"
     #include "ECS/ComponentManager.hpp"
+    #include "ECS/SystemManager.hpp"
+    #include "ECS/Systems/RenderSystem.hpp"
 
 #endif

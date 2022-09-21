@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2022
+** B-CPP-500-MPL-5-1-rtype-hugo.marrasse
+** File description:
+** EntityManager.hpp
+*/
+
 #ifndef __RT_GAMEENGINE_ECS_ENTITYMANAGER_HPP__
     #define __RT_GAMEENGINE_ECS_ENTITYMANAGER_HPP__
 
@@ -5,6 +12,7 @@
     #include "ECS/Entity.hpp"
     #include "ECS/ComponentManager.hpp"
     #include "ECS/Components/Position.hpp"
+    #include "ECS/Components/Movable.hpp"
     #include "Utils/JSON.hpp"
     #include "Utils/Vector2.hpp"
 
