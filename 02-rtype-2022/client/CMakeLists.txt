@@ -3,19 +3,20 @@ cmake_minimum_required(VERSION 3.11)
 # set the project name
 project(r-type_client)
 
-
-set(SRC 
+set(SRC
     src/main.cpp)
 
-add_executable(${PROJECT_NAME} ${SRC})
 
-target_include_directories(${PROJECT_NAME} PUBLIC ./src)
-
-set_target_properties(${PROJECT_NAME} PROPERTIES CXX_STANDARD 17)
-
+#target_include_directories(${PROJECT_NAME} PUBLIC ./src)
 include_directories("Includes")
+add_executable(${PROJECT_NAME} ${SRC})
+set_target_properties(${PROJECT_NAME} PROPERTIES CXX_STANDARD 17)
 
 target_link_libraries(
     ${PROJECT_NAME}
-    ${CMAKE_SOURCE_DIR}/lib/libGameEngine.so
+    IF(WIN32)
+        ${CMAKE_SOURCE_DIR}/lib/GameEngine.lib
+    ELSE()
+        ${CMAKE_SOURCE_DIR}/lib/libGameEngine.so
+    ENDIF()
 ) 
