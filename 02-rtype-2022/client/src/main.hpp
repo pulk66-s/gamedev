@@ -3,5 +3,6 @@
 
     #include <iostream>
 
+    #define SDL_MAIN_HANDLED
     #include "../Includes/GameEngineRendering.hpp"
 #endif
