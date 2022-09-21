@@ -33,7 +33,6 @@ find_package(nlohmann_json REQUIRED)
 
 include_directories("src/Classes")
 
-
 IF (WIN32)
     include_directories(${SDL2_SOURCE_DIR}/include ${SDL2_image_SOURCE_DIR} ${SDL2_ttf_SOURCE_DIR}  ${nlohmann_json_SOURCE_DIR}/include)
     link_libraries(${SDL2_BINARY_DIR}/Debug/SDL2d.lib ${SDL2_image_BINARY_DIR}/Debug/SDL2_imaged.lib ${SDL2_ttf_BINARY_DIR}/Debug/SDL2_ttfd.lib)
