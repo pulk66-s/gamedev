@@ -24,7 +24,6 @@ class RT::GE::ECS::Components::SpriteSheet
     );
     ~SpriteSheet() {};
 
-    void test() {};
     void draw();
     Lib::SDL2::Graphic::SpriteSheet getSpriteSheet() const;
     void setIndex(Utils::Vector2<int> index);

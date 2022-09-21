@@ -17,7 +17,6 @@ class RT::GE::ECS::Components::Position
     Position();
     ~Position() {};
 
-    void test() {};
     Utils::Vector2<int> *operator->();
 };
 

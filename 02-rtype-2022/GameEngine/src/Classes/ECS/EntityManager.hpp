@@ -15,6 +15,8 @@
     #include <string>
     #include <iostream>
     #include <filesystem>
+    #include <cstdlib>
+    #include <memory>
 
 class RT::GE::ECS::EntityManager {
 

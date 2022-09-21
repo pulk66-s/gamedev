@@ -11,6 +11,7 @@
     #include "Lib/SDL2/Renderer.hpp"
 
     #include <unordered_map>
+    #include <memory>
     #include <typeindex>
 
 class RT::GE::ECS::ComponentManager {
@@ -18,17 +19,25 @@ class RT::GE::ECS::ComponentManager {
     private:
     Lib::SDL2::Renderer &renderer;
     Lib::SDL2::Graphic::SpriteManager &spriteManager;
-    std::unordered_map<std::type_index, std::unordered_map<Entity, Components::AComponent, Entity::HashFunction>> components;
+    std::unordered_map<std::type_index, std::unordered_map<Entity, std::shared_ptr<Components::AComponent>, Entity::HashFunction>> components;
 
     public:
     ComponentManager(Lib::SDL2::Renderer &renderer, Lib::SDL2::Graphic::SpriteManager &spriteManager);
     template<typename T>
     void registerComponent() {
-        components.insert(std::make_pair(std::type_index(typeid(T)), std::unordered_map<Entity, Components::AComponent, Entity::HashFunction>()));
+        this->components[std::type_index(typeid(T))] = std::unordered_map<Entity, std::shared_ptr<Components::AComponent>, Entity::HashFunction>();
+    };
+
+    template<typename T>
+    void addComponent(Entity entity, T &component) {
+        if (components.find(std::type_index(typeid(T))) == components.end()) {
+            this->registerComponent<T>();
+        }
+        components[std::type_index(typeid(T))].insert(std::make_pair(entity, std::make_shared<T>(component)));
     }
 
     template<typename T>
-    void addComponent(Entity entity, T component) {
+    void addComponent(Entity entity, std::shared_ptr<T> component) {
         if (components.find(std::type_index(typeid(T))) == components.end()) {
             this->registerComponent<T>();
         }
@@ -36,8 +45,8 @@ class RT::GE::ECS::ComponentManager {
     }
 
     template <typename T>
-    std::unordered_map<Entity, Components::AComponent, Entity::HashFunction> &getComponents() {
-        return (components[std::type_index(typeid(T))]);
+    std::unordered_map<Entity, std::shared_ptr<Components::AComponent>, Entity::HashFunction> &getComponents() {
+        return (this->components[std::type_index(typeid(T))]);
     }
 };
 

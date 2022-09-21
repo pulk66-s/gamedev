@@ -13,8 +13,12 @@ int main()
     while (!event.isQuit()) {
         event.poll();
         renderer.clear(0, 0, 0, 255);
+        // sprite.draw();
+        for (auto component : componentManager.getComponents<RT::GE::ECS::Components::SpriteSheet>()) {
+            std::shared_ptr<RT::GE::ECS::Components::SpriteSheet> spriteSheet = std::dynamic_pointer_cast<RT::GE::ECS::Components::SpriteSheet>(component.second);
+            spriteSheet->draw();
+        }
         renderer.render();
     }
-    std::cout << "Hello World!" << std::endl;
     return (0);
 }

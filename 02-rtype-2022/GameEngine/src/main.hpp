@@ -10,6 +10,7 @@
     #include "Lib/SDL2/Graphic/Text.hpp"
     #include "Lib/SDL2/Graphic/SpriteSheet.hpp"
     #include "Lib/SDL2/Graphic/SpriteManager.hpp"
+    #include "Lib/SDL2/Graphic/Image.hpp"
     #include "Utils/Vector2.hpp"
     #include "ECS/EntityManager.hpp"
     #include "ECS/ComponentManager.hpp"
