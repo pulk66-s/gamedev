@@ -1,6 +1,7 @@
+#define SDL_MAIN_HANDLED
 #include "main.hpp"
 
-int main()
+int main(void)
 {
     RT::GE::Lib::SDL2::SDL2 sdl2;
     RT::GE::Lib::SDL2::Graphic::SpriteManager spriteManager;
