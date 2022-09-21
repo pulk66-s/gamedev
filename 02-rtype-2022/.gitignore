@@ -6,3 +6,4 @@ build/*
 out
 r-type_client
 r-type_server
+client/Includes
