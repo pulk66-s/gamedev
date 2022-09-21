@@ -12,11 +12,15 @@ include_directories("Includes")
 add_executable(${PROJECT_NAME} ${SRC})
 set_target_properties(${PROJECT_NAME} PROPERTIES CXX_STANDARD 17)
 
-target_link_libraries(
-    ${PROJECT_NAME}
-    IF(WIN32)
+IF(WIN32)
+    target_link_libraries(
+        ${PROJECT_NAME}
         ${CMAKE_SOURCE_DIR}/lib/GameEngine.lib
-    ELSE()
+    ) 
+ELSE()
+target_link_libraries(
+        ${PROJECT_NAME}
         ${CMAKE_SOURCE_DIR}/lib/libGameEngine.so
-    ENDIF()
-) 
+    )
+
+ENDIF()
