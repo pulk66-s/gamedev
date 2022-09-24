@@ -34,6 +34,7 @@ set(SRC
     src/Classes/ECS/SystemManager.cpp
     src/Classes/ECS/Systems/ASystem.cpp
     src/Classes/ECS/Systems/RenderSystem.cpp
+    src/Classes/ECS/Systems/Position.cpp
     src/Classes/ECS/Components/AComponent.cpp
     src/Classes/ECS/Components/Position.cpp
     src/Classes/ECS/Components/Movable.cpp

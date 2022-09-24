@@ -16,14 +16,13 @@ namespace RT::GE::ECS::Systems {
 
     void RenderSystem::update(ComponentManager &componentManager)
     {
-        auto& positions = componentManager.getComponents<RT::GE::ECS::Components::Position>();
-        // auto& drawables = componentManager.getComponents<RT::GE::ECS::Components::Drawable>();
-
-        for (auto& position : positions) {
-            Entity entity = position.first;
-            // drawables[entity].draw(position.second);
+        std::unordered_map<Entity, std::shared_ptr<Components::AComponent>, Entity::HashFunction> drawables = componentManager.getComponents<Components::SpriteSheet>();
+        for (auto &drawable : drawables) {
+            std::shared_ptr<Components::Position> cPosition = componentManager.getComponent<Components::Position>(drawable.first);
+            std::shared_ptr<Components::SpriteSheet> spriteSheet = std::dynamic_pointer_cast<Components::SpriteSheet>(drawable.second);
+            Utils::Vector2<int> pos = cPosition->get();
+            spriteSheet->getSpriteSheet().setPos(pos);
+            spriteSheet->draw();
         }
-
-
     }
 }

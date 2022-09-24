@@ -16,5 +16,6 @@
     #include "ECS/ComponentManager.hpp"
     #include "ECS/SystemManager.hpp"
     #include "ECS/Systems/RenderSystem.hpp"
+    #include "ECS/Systems/Position.hpp"
 
 #endif

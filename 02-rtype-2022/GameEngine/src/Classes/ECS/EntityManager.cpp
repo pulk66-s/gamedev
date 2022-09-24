@@ -16,6 +16,7 @@ namespace RT::GE::ECS {
             std::string path{entry.path().string()};
             this->entities.insert(this->createEntity(path));
         }
+        std::cout << "Entities created: " << this->entities.size() << std::endl;
     }
 
     Entity EntityManager::createEntity(std::string name) {

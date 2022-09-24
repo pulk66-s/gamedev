@@ -54,6 +54,11 @@ class RT::GE::ECS::ComponentManager {
     std::unordered_map<Entity, std::shared_ptr<Components::AComponent>, Entity::HashFunction> &getComponents() {
         return (this->components[std::type_index(typeid(T))]);
     }
+
+    template <typename T>
+    std::shared_ptr<T> getComponent(Entity entity) {
+        return (std::static_pointer_cast<T>(this->components[std::type_index(typeid(T))][entity]));
+    }
 };
 
 #endif

@@ -8,6 +8,7 @@
 #include "SystemManager.hpp"
 
 namespace RT::GE::ECS {
+
     void SystemManager::init(ComponentManager &componentManager)
     {
         for (auto& pair : this->_systems) {
@@ -25,4 +26,5 @@ namespace RT::GE::ECS {
             // std::cerr << pair.first.name() << " updated" << std::endl;
         }
     }
+
 }

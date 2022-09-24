@@ -15,6 +15,7 @@ namespace RT::GE::ECS {
     namespace Systems {
         class ASystem;
         class RenderSystem;
+        class Position;
     };
 };
 

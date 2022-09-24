@@ -16,12 +16,12 @@ namespace RT::GE::ECS::Components {
         this->spriteSheet.draw();
     }
 
-    Lib::SDL2::Graphic::SpriteSheet SpriteSheet::getSpriteSheet() const {
-        return (this->spriteSheet);
-    }
-
     void SpriteSheet::setIndex(Utils::Vector2<int> index) {
         this->spriteSheet.setIndex(index);
+    }
+
+    Lib::SDL2::Graphic::SpriteSheet &SpriteSheet::getSpriteSheet() {
+        return (this->spriteSheet);
     }
 
 }

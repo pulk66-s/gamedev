@@ -9,6 +9,7 @@
     #define __RT_GAMEENGINE_ECS_RENDERSYSTEM_HPP__
 
     #include "ASystem.hpp"
+    #include "ECS/Components/Position.hpp"
 
 class RT::GE::ECS::Systems::RenderSystem : public ASystem {
     public:
