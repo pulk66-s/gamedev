@@ -5,8 +5,8 @@
     #include "Lib/SDL2/Graphic/SpriteManager.hpp"
     #include "Utils/Vector2.hpp"
     #include <string>
-    #include <SDL2/SDL.h>
-    #include <SDL2/SDL_image.h>
+    #include <SDL.h>
+    #include <SDL_image.h>
 
 class RT::GE::Lib::SDL2::Graphic::Surface {
     

@@ -5,8 +5,9 @@ namespace RT::GE::ECS {
     EntityManager::EntityManager(ComponentManager &componentManager)
     : componentManager(componentManager) {
         const std::string objectPath = "assets/object";
-        for (const auto &entry : std::filesystem::directory_iterator(objectPath)) {
-            this->entities.insert(this->createEntity(entry.path()));
+        for (const auto& entry : std::filesystem::directory_iterator(objectPath)) {
+            std::string path{ entry.path().u8string() };
+            this->entities.insert(this->createEntity(path));
         }
         std::cout << "ENTITIES CREATED : " << this->entities.size() << std::endl;
         for (Entity entity : this->entities) {

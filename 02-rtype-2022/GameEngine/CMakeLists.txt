@@ -5,23 +5,42 @@ project(r-type_game-engine)
 
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} cmake)
 
-INCLUDE(FindPkgConfig)
+if (WIN32)
+    set(SDL2_DIR cmake)
+    set(SDL2_image_DIR cmake)
+    set(SDL2_TTF_DIR cmake)
 
-PKG_SEARCH_MODULE(SDL2 REQUIRED sdl2)
-PKG_SEARCH_MODULE(SDL2_IMAGE REQUIRED SDL2_image)
-PKG_SEARCH_MODULE(SDL2_TTF REQUIRED SDL2_ttf)
-PKG_SEARCH_MODULE(SDL2_MIXER REQUIRED SDL2_mixer)
-PKG_SEARCH_MODULE(SDL2_NET REQUIRED SDL2_net)
+    find_package(SDL2 REQUIRED)
+    find_package(SDL2_image REQUIRED)
+    find_package(SDL2_TTF REQUIRED)
+ELSE()
+    INCLUDE(FindPkgConfig)
 
-set (CMAKE_CXX_FLAGS "-lstdc++fs -std=c++17")
+    PKG_SEARCH_MODULE(SDL2 REQUIRED sdl2)
+    PKG_SEARCH_MODULE(SDL2_IMAGE REQUIRED SDL2_image)
+    PKG_SEARCH_MODULE(SDL2_TTF REQUIRED SDL2_ttf)
+ENDIF()
+
+if (WIN32)
+    set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
+    set(CMAKE_CXX_STANDARD 17)
+    set(CMAKE_CXX_FLAGS "/std:c++17")
+ELSE()
+    set(CMAKE_CXX_FLAGS "-lstdc++fs -std=c++17")
+ENDIF()
 
 set(nlohmann_json_DIR cmake)
 find_package(nlohmann_json REQUIRED)
 
-include_directories(${SDL2_INCLUDE_DIRS} ${SDL2_IMAGE_INCLUDE_DIRS} ${SDL2_TTF_INCLUDE_DIRS} ${SDL2_MIXER_INCLUDE_DIRS} ${SDL2_NET_INCLUDE_DIRS} ${nlohmann_json_INCLUDE_DIRS} ${nlohmann_json_SOURCE_DIR}/include)
 include_directories("src/Classes")
 
-link_libraries(${SDL2_LIBRARIES} ${SDL2_IMAGE_LIBRARIES} ${SDL2_TTF_LIBRARIES} ${SDL2_MIXER_LIBRARIES} ${SDL2_NET_LIBRARIES} ${nlohmann_json_LIBRARIES})
+IF (WIN32)
+    include_directories(${SDL2_SOURCE_DIR}/include ${SDL2_image_SOURCE_DIR} ${SDL2_ttf_SOURCE_DIR}  ${nlohmann_json_SOURCE_DIR}/include)
+    link_libraries(${SDL2_BINARY_DIR}/Debug/SDL2d.lib ${SDL2_image_BINARY_DIR}/Debug/SDL2_imaged.lib ${SDL2_ttf_BINARY_DIR}/Debug/SDL2_ttfd.lib)
+ELSE()
+    include_directories(${SDL2_INCLUDE_DIRS} ${SDL2_IMAGE_INCLUDE_DIRS} ${SDL2_TTF_INCLUDE_DIRS} ${SDL2_MIXER_INCLUDE_DIRS} ${SDL2_NET_INCLUDE_DIRS} ${nlohmann_json_INCLUDE_DIRS} ${nlohmann_json_SOURCE_DIR}/include)
+    link_libraries(${SDL2_LIBRARIES} ${SDL2_IMAGE_LIBRARIES} ${SDL2_TTF_LIBRARIES} ${nlohmann_json_LIBRARIES})
+ENDIF()
 
 add_library(GameEngine SHARED
     src/Classes/Lib/SDL2/SDL2.cpp
@@ -41,6 +60,5 @@ add_library(GameEngine SHARED
     src/Classes/ECS/Components/AComponent.cpp
     src/Classes/ECS/Components/Position.cpp
     src/Classes/ECS/Components/SpriteSheet.cpp)
-
 
 # Do : cd build ; cmake ../; make ; ./indie
