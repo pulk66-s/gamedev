@@ -5,8 +5,13 @@
     #include "Lib/SDL2/Graphic/SpriteManager.hpp"
     #include "Utils/Vector2.hpp"
     #include <string>
-    #include <SDL2/SDL.h>
-    #include <SDL2/SDL_image.h>
+    #if defined(WIN32)
+        #include <SDL.h>
+        #include <SDL_image.h>
+    #else
+        #include <SDL2/SDL.h>
+        #include <SDL2/SDL_image.h>
+    #endif
 
 class RT::GE::Lib::SDL2::Graphic::Surface {
     

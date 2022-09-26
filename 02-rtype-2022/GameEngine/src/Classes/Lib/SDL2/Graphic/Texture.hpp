@@ -6,7 +6,12 @@
     #include "Lib/SDL2/Graphic/Surface.hpp"
     #include "Lib/SDL2/Graphic/SpriteManager.hpp"
     #include "Utils/Vector2.hpp"
-    #include <SDL2/SDL.h>
+    #if defined(WIN32)
+        #include <SDL.h>
+    #else
+        #include <SDL2/SDL.h>
+    #endif
+
 
 class RT::GE::Lib::SDL2::Graphic::Texture {
 
