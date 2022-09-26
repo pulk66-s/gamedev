@@ -23,12 +23,9 @@
 
 class RT::GE::ECS::ComponentManager {
     private:
-    Lib::SDL2::Renderer &renderer;
-    Lib::SDL2::Graphic::SpriteManager &spriteManager;
     std::unordered_map<std::type_index, std::unordered_map<Entity, std::shared_ptr<Components::AComponent>, Entity::HashFunction>> components;
 
     public:
-    ComponentManager(Lib::SDL2::Renderer &renderer, Lib::SDL2::Graphic::SpriteManager &spriteManager);
     template<typename T>
     void registerComponent() {
         this->components[std::type_index(typeid(T))] = std::unordered_map<Entity, std::shared_ptr<Components::AComponent>, Entity::HashFunction>();
