@@ -8,6 +8,7 @@
     #else
         #include <SDL2/SDL.h>
     #endif
+
     #include <iostream>
 
 class RT::GE::Lib::SDL2::Renderer {

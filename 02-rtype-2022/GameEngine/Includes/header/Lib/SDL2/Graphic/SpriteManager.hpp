@@ -15,7 +15,6 @@
         #include <SDL2/SDL_image.h>
     #endif
 
-
 class RT::GE::Lib::SDL2::Graphic::SpriteManager {
 
     private:

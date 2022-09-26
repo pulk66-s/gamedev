@@ -9,6 +9,7 @@
         #include <SDL2/SDL.h>
     #endif
 
+
 class RT::GE::Lib::SDL2::Event {
     private:
     SDL_Event event;
