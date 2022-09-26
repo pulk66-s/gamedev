@@ -23,8 +23,8 @@ buildGameEngine() {
     cd build
     cmake ../
     make
-    cp libGameEngine.so ../../client/lib
-    cp ../Include ../client/
+    cp libGameEngine.so ../../client/lib/
+    cp -r ../Includes ../client/
     cd ../../
 }
 
@@ -56,6 +56,12 @@ buildall() {
 }
 
 if [ $1 == "build" ]; then
+    read -p "Have you install all dependency (SDL2):[yn]" response
+    echo -e $response
+    if [ $response == "n" ]; then
+        echo -e "${F_UNDERLINED}${F_BOLD}${C_WHITE}Installation of dependency...${NO_FORMAT}"
+        sudo apt install libsdl2-2.0-0 libsdl2-image-2.0-0 libsdl2-ttf-2.0-0
+    fi
     if [ -z $2 ]; then
         buildall
     elif [ $2 == "client" ] || [ $2 == "c"] ; then

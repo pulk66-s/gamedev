@@ -11,12 +11,15 @@ namespace RT::GE::ECS {
 
     EntityManager::EntityManager(ComponentManager &componentManager, Lib::SDL2::Renderer &renderer, Lib::SDL2::Graphic::SpriteManager &spriteManager)
     : componentManager(componentManager), renderer(renderer), spriteManager(spriteManager) {
-        const std::string objectPath = "../assets/object";
-        for (const auto &entry : std::filesystem::directory_iterator(objectPath)) {
-            std::string path{entry.path().string()};
+        const std::string objectPath = "assets/object";
+        for (const auto& entry : std::filesystem::directory_iterator(objectPath)) {
+            std::string path{ entry.path().u8string() };
             this->entities.insert(this->createEntity(path));
         }
-        std::cout << "Entities created: " << this->entities.size() << std::endl;
+        std::cout << "ENTITIES CREATED : " << this->entities.size() << std::endl;
+        for (Entity entity : this->entities) {
+            std::cout << entity << std::endl;
+        }
     }
 
     Entity EntityManager::createEntity(std::string name) {
