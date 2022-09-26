@@ -1,14 +1,18 @@
 {
     "name": "spaceShip",
     "pos": {
-        "x": 0,
-        "y": 10
+        "x": 200,
+        "y": 200
+    },
+    "speed": {
+        "x": 100,
+        "y": 100
     },
     "sprite": {
         "src": "images/spaceShip.png",
         "dim": {
-            "x": 100,
-            "y": 100
+            "x": 50,
+            "y": 50
         },
         "nbSprite": {
             "x": 5,

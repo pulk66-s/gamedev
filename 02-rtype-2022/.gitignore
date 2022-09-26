@@ -6,6 +6,3 @@ build/*
 out
 r-type_client
 r-type_server
-client/Includes
-GameEngine/build
-!GameEngine/build/.gitkeep

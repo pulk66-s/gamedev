@@ -9,13 +9,18 @@ namespace RT::GE::ECS::Components {
         Utils::Vector2<int> nbSprite,
         Utils::Vector2<int> pos,
         Utils::Vector2<int> dim
-    ) : spriteSheet(renderer, spriteManager, path, nbSprite, pos, dim) {}
+    ) : spriteSheet(renderer, spriteManager, path, nbSprite, pos, dim),
+    AComponent("SpriteSheet") {}
 
     void SpriteSheet::draw() {
         this->spriteSheet.draw();
     }
 
-    Lib::SDL2::Graphic::SpriteSheet SpriteSheet::getSpriteSheet() const {
+    void SpriteSheet::setIndex(Utils::Vector2<int> index) {
+        this->spriteSheet.setIndex(index);
+    }
+
+    Lib::SDL2::Graphic::SpriteSheet &SpriteSheet::getSpriteSheet() {
         return (this->spriteSheet);
     }
 

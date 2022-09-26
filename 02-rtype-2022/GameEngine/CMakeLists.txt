@@ -31,6 +31,7 @@ ENDIF()
 
 set(nlohmann_json_DIR cmake)
 find_package(nlohmann_json REQUIRED)
+include_directories(${nlohmann_json_DIR_INCLUDE_DIRS})
 
 include_directories("src/Classes")
 
@@ -57,8 +58,12 @@ add_library(GameEngine SHARED
     src/Classes/ECS/Entity.cpp
     src/Classes/ECS/EntityManager.cpp
     src/Classes/ECS/ComponentManager.cpp
+    src/Classes/ECS/SystemManager.cpp
+    src/Classes/ECS/Systems/ASystem.cpp
+    src/Classes/ECS/Systems/RenderSystem.cpp
+    src/Classes/ECS/Systems/Position.cpp
     src/Classes/ECS/Components/AComponent.cpp
     src/Classes/ECS/Components/Position.cpp
-    src/Classes/ECS/Components/SpriteSheet.cpp)
-
-# Do : cd build ; cmake ../; make ; ./indie
+    src/Classes/ECS/Components/Movable.cpp
+    src/Classes/ECS/Components/SpriteSheet.cpp
+)
