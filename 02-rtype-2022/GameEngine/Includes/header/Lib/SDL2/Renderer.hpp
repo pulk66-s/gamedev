@@ -3,7 +3,7 @@
 
     #include "Lib/SDL2Namespace.hpp"
     #include "Window.hpp"
-    #include <SDL.h>
+    #include <SDL2/SDL.h>
     #include <iostream>
 
 class RT::GE::Lib::SDL2::Renderer {

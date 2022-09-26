@@ -3,7 +3,7 @@
 
     #include "Lib/SDL2Namespace.hpp"
     #include "Utils/Vector2.hpp"
-    #include <SDL.h>
+    #include <SDL2/SDL.h>
 
 class RT::GE::Lib::SDL2::Event {
     private:

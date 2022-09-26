@@ -2,7 +2,7 @@
     #define __RT_GAMEENGINE_LIB_SDL2_WINDOW_HPP__
 
     #include "Lib/SDL2Namespace.hpp"
-    #include <SDL.h>
+    #include <SDL2/SDL.h>
     #include <iostream>
 
 class RT::GE::Lib::SDL2::Window {

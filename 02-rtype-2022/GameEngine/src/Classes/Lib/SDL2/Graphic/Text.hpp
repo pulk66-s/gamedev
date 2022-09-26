@@ -4,8 +4,8 @@
     #include "Lib/SDL2Namespace.hpp"
     #include "Lib/SDL2/Renderer.hpp"
     #include "Utils/Vector2.hpp"
-    #include <SDL.h>
-    #include <SDL_ttf.h>
+    #include <SDL2/SDL.h>
+    #include <SDL2/SDL_ttf.h>
 
 class RT::GE::Lib::SDL2::Graphic::Text {
 

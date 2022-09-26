@@ -7,8 +7,8 @@
     #include "Lib/SDL2/Graphic/Texture.hpp"
     #include "Lib/SDL2/Graphic/SpriteManager.hpp"
     #include "Utils/Vector2.hpp"
-    #include <SDL.h>
-    #include <SDL_image.h>
+    #include <SDL2/SDL.h>
+    #include <SDL2/SDL_image.h>
     #include <string>
     #include <memory>
 

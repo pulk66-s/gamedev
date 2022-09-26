@@ -8,7 +8,7 @@ set(SRC
 )
 
 #target_include_directories(${PROJECT_NAME} PUBLIC ./src)
-include_directories("Includes")
+include_directories("Includes/header" "Includes")
 add_executable(${PROJECT_NAME} ${SRC})
 set_target_properties(${PROJECT_NAME} PROPERTIES CXX_STANDARD 17)
 
