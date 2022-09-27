@@ -36,6 +36,7 @@ jobs:
   clientWindow:
     executor: win/server-2022
     steps:
+      - checkout
       - run: choco install cmake -y
       - run: choco install make -y
       - run: |
