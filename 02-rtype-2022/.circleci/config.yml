@@ -53,8 +53,9 @@ jobs:
           xcopy .\GameEngine\Includes .\client\
           Set-Location .\client\build
           cmake ../
-          msbuild .\r-type_client.sln
           dir
+      - run: msbuild .\r-type_client.sln
+
 
 # Orchestrate our job run sequence
 workflows:
