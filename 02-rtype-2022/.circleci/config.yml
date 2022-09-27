@@ -5,38 +5,34 @@ orbs:
 
 # Define the jobs we want to run for this project
 jobs:
-  build:
+
+  gameEngineLinux:
     docker:
       - image: epitechcontent/epitest-docker:latest
     steps:
       - checkout
-      - run: ./launch.sh build
-      - run: ./launch.sh make
-      - run: ./launch.sh clear
-  windows:
-    executor: win/server-2022
-    steps:
-      - checkout
-      - run: choco install cmake -y
-      - run: choco install make -y
-      - run: |
-          $env:Path+=";$Env:ProgramFiles\CMake\bin"
-          $env:Path+=";$Env:ProgramFiles\Make\bin"
-          Set-Location .\build
-          cmake ../
-          msbuild .\bomberman.sln 
-  test:
+      - run: ./install.sh build GameEngine -n
+
+  clientLinux:
     docker:
       - image: epitechcontent/epitest-docker:latest
     steps:
       - checkout
+      - run: ./install.sh build client -n
+
+  # windows:
+  #   executor: win/server-2022
+  #   steps:
+  #     - checkout
+      # - run: |
+      #     $env:Path+=";$Env:ProgramFiles\CMake\bin"
+      #     $env:Path+=";$Env:ProgramFiles\Make\bin"
+      #     Set-Location .\build
+      #     cmake ../
 
 # Orchestrate our job run sequence
 workflows:
   build_and_test:
     jobs:
-      - build
-      - test
-      - windows
-    
-    
+      - gameEngineLinux
+      - clientLinux

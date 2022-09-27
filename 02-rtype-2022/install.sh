@@ -56,7 +56,13 @@ buildall() {
 }
 
 if [ $1 == "build" ]; then
-    read -p "Have you install all dependency (SDL2):[yn]" response
+    if [ -z $3 ]; then
+        read -p "Have you install all dependency (SDL2):[yn]" response
+    elif [ $3 == "-y" ]; then
+        response="y"
+    elif [ $3 == "-n" ]; then
+        response="n"
+    fi
     echo -e $response
     if [ $response == "n" ]; then
         echo -e "${F_UNDERLINED}${F_BOLD}${C_WHITE}Installation of dependency...${NO_FORMAT}"
