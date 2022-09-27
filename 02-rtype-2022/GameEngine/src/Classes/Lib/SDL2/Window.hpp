@@ -2,7 +2,7 @@
     #define __RT_GAMEENGINE_LIB_SDL2_WINDOW_HPP__
 
     #include "Lib/SDL2Namespace.hpp"
-    #if defined(WIN32)
+    #ifdef _WIN32
         #include <SDL.h>
     #else
         #include <SDL2/SDL.h>

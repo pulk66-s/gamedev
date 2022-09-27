@@ -3,7 +3,7 @@
 
     #include "Lib/SDL2Namespace.hpp"
     #include "Window.hpp"
-    #if defined(WIN32)
+    #ifdef _WIN32
         #include <SDL.h>
     #else
         #include <SDL2/SDL.h>
