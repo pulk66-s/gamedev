@@ -54,7 +54,9 @@ jobs:
           Set-Location .\client\build
           cmake ../
           dir
-      - run: msbuild .\r-type_client.sln
+      - run: |
+          Set-Location .\client\build
+          msbuild .\r-type_client.sln
 
 
 # Orchestrate our job run sequence
