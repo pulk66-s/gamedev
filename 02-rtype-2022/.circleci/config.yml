@@ -33,6 +33,27 @@ jobs:
           cmake ../
           dir
 
+  clientWindow:
+    executor: win/server-2022
+    steps:
+      - run: choco install cmake -y
+      - run: choco install make -y
+      - run: |
+          $env:Path+=";$Env:ProgramFiles\CMake\bin"
+          $env:Path+=";$Env:ProgramFiles\Make\bin"
+          Set-Location .\GameEngine\build
+          cmake ../
+          dir
+          Set-Location .\..\..
+      - run: |
+          $env:Path+=";$Env:ProgramFiles\CMake\bin"
+          $env:Path+=";$Env:ProgramFiles\Make\bin"
+          copy .\GameEgine\build\libGameEngine.so .\client\lib\
+          xcopy .\GameEngine\Includes .\client\
+          Set-Location .\client\build
+          cmake ../
+          dir
+
 # Orchestrate our job run sequence
 workflows:
   build_and_test:
@@ -40,3 +61,4 @@ workflows:
       - gameEngineLinux
       - gameEngineWindow
       - clientLinux
+      - clientWindow
