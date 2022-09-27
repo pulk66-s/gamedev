@@ -4,7 +4,7 @@
     #include "Lib/SDL2Namespace.hpp"
     #include "Lib/SDL2/Renderer.hpp"
     #include "Utils/Vector2.hpp"
-    #if defined(WIN32)
+    #ifdef _WIN32
         #include <SDL.h>
         #include <SDL_ttf.h>
     #else

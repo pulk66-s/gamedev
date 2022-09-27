@@ -5,7 +5,7 @@
     #include "Lib/SDL2/Graphic/SpriteManager.hpp"
     #include "Utils/Vector2.hpp"
     #include <string>
-    #if defined(WIN32)
+    #ifdef _WIN32
         #include <SDL.h>
         #include <SDL_image.h>
     #else
