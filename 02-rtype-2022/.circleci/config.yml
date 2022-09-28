@@ -56,6 +56,9 @@ jobs:
           dir
       - run: |
           Set-Location .\client\build
+          dir .\
+          dir .\..\
+          dir .\..\Includes
           msbuild .\r-type_client.sln
 
 
