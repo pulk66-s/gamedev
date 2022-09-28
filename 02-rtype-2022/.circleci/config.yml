@@ -48,7 +48,7 @@ jobs:
           Set-Location .\..\..
           copy .\GameEgine\build\libGameEngine.so .\client\lib\
           md .\client\Includes
-          xcopy .\GameEngine\Includes\* .\client\Includes\
+          Copy-Item -Path ".\GameEngine\Includes\*" -Destination ".\client\Includes\" -Recurse
           dir .\client
           Set-Location .\client\build
           cmake ../
