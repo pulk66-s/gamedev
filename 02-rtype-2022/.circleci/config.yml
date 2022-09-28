@@ -45,19 +45,13 @@ jobs:
           Set-Location .\GameEngine\build
           cmake ../
           msbuild .\r-type_game-engine.sln
-          dir .\..\lib\
-          dir
-          copy .\r-type_game-engine.sln .\..\lib
+          copy .\debug\GameEngine.lib .\..\lib
+          copy .\debug\GameEngine.dll .\..\..\
           Set-Location .\..\..
-          copy .\GameEgine\build\GameEngine.dll .\client\lib\
           md .\client\Includes
           Copy-Item -Path ".\GameEngine\Includes\*" -Destination ".\client\Includes\" -Recurse
-          dir .\client
           Set-Location .\client\build
           cmake ../
-          dir .\
-          dir .\..\
-          dir .\..\Includes
           msbuild .\r-type_client.sln
 
 
