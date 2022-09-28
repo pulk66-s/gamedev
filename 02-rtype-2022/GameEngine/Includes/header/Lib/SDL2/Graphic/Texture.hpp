@@ -6,7 +6,7 @@
     #include "Lib/SDL2/Graphic/Surface.hpp"
     #include "Lib/SDL2/Graphic/SpriteManager.hpp"
     #include "Utils/Vector2.hpp"
-    #if defined(WIN32)
+    #ifdef _WIN32
         #include <SDL.h>
     #else
         #include <SDL2/SDL.h>

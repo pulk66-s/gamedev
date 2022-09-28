@@ -7,7 +7,7 @@
     #include <string>
     #include <memory>
     #include <iostream>
-    #if defined(WIN32)
+    #ifdef _WIN32
         #include <SDL.h>
         #include <SDL_image.h>
     #else
