@@ -44,6 +44,8 @@ jobs:
           $env:Path+=";$Env:ProgramFiles\Make\bin"
           Set-Location .\GameEngine\build
           cmake ../
+          copy .\libGameEngine.so .\..\lib\
+          dir .\..\lib\
           dir
           Set-Location .\..\..
           copy .\GameEgine\build\libGameEngine.so .\client\lib\
