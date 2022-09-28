@@ -50,7 +50,7 @@ jobs:
           $env:Path+=";$Env:ProgramFiles\CMake\bin"
           $env:Path+=";$Env:ProgramFiles\Make\bin"
           copy .\GameEgine\build\libGameEngine.so .\client\lib\
-          xcopy .\GameEngine\Includes .\client\
+          xcopy .\GameEngine\Includes .\client\Includes
           Set-Location .\client\build
           cmake ../
           dir
