@@ -6,3 +6,6 @@ build/*
 out
 r-type_client
 r-type_server
+*.lib
+*.dll
+*.exe
