@@ -32,7 +32,6 @@ namespace RT::Client::Conn {
 
         this->tcpClients[ip + ":" + std::to_string(port)] = client;
         this->tcpThreads[ip + ":" + std::to_string(port)] = std::make_shared<std::thread>(&TCP::run, client);
-        client->send("Hello World! from TCP");
     }
 
     void Manager::createUDP(std::string ip, std::size_t port)

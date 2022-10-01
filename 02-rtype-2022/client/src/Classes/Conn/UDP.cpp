@@ -10,16 +10,21 @@ namespace RT::Client::Conn
         boost::asio::ip::udp::resolver::query query(boost::asio::ip::udp::v4(), host, std::to_string(port));
         boost::asio::ip::udp::resolver::iterator iter = resolver.resolve(query);
         this->endpoint = *iter;
+        this->socket.non_blocking(true);
     }
 
     std::string UDP::listen()
     {
-        boost::asio::ip::udp::endpoint sender;
+        try {
+            boost::asio::ip::udp::endpoint sender;
 
-        boost::array<char, 8192> recv_buf;
-        size_t len = socket.receive_from(boost::asio::buffer(recv_buf), sender);
-        std::string data = recv_buf.data();
-        return (data);
+            boost::array<char, 8192> recv_buf;
+            size_t len = socket.receive_from(boost::asio::buffer(recv_buf), sender);
+            std::string data = recv_buf.data();
+            return (data);
+        } catch (std::exception &e) {
+            return ("");
+        }
     }
 
     bool UDP::send(std::string message)
