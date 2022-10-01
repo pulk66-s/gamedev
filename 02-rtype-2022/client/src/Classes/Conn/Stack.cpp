@@ -7,6 +7,9 @@ namespace RT::Client::Conn {
     }
 
     std::string Stack::pop() {
+        if (this->stack.empty()) {
+            return ("");
+        }
         std::string data = this->stack.top();
         this->stack.pop();
         return (data);

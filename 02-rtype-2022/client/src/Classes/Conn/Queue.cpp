@@ -7,6 +7,9 @@ namespace RT::Client::Conn {
     }
 
     std::string Queue::pop() {
+        if (this->queue.empty()) {
+            return ("");
+        }
         std::string data = this->queue.front();
         this->queue.pop();
         return (data);

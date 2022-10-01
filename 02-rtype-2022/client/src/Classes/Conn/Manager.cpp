@@ -43,4 +43,24 @@ namespace RT::Client::Conn {
         this->udpThreads[ip + ":" + std::to_string(port)] = std::make_shared<std::thread>(&UDP::run, client);
     }
 
+    std::shared_ptr<Queue> Manager::getTCPQueue()
+    {
+        return (this->tcpQueue);
+    }
+
+    std::shared_ptr<Stack> Manager::getUDPStack()
+    {
+        return (this->udpStack);
+    }
+
+    std::shared_ptr<AClient> Manager::get(std::string type, std::string ip, std::size_t port)
+    {
+        if (type == "tcp") {
+            return (this->tcpClients[ip + ":" + std::to_string(port)]);
+        } else if (type == "udp") {
+            return (this->udpClients[ip + ":" + std::to_string(port)]);
+        }
+        return (nullptr);
+    }
+
 }

@@ -26,6 +26,9 @@ class RT::Client::Conn::Manager {
     ~Manager();
     void createTCP(std::string ip="127.0.0.1", std::size_t port=5005);
     void createUDP(std::string ip="127.0.0.1", std::size_t port=5005);
+    std::shared_ptr<Queue> getTCPQueue();
+    std::shared_ptr<Stack> getUDPStack();
+    std::shared_ptr<AClient> get(std::string type, std::string ip, std::size_t port);
 
 };
 

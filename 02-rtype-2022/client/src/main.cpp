@@ -9,9 +9,10 @@ int main(void)
     RT::GE::Lib::SDL2::Renderer renderer(window, -1, SDL_RENDERER_ACCELERATED);
     RT::GE::Lib::SDL2::Event event;
     RT::Client::Conn::Manager manager;
+    std::shared_ptr<RT::Client::Conn::Queue> queue = manager.getTCPQueue();
+    std::shared_ptr<RT::Client::Conn::Stack> stack = manager.getUDPStack();
 
     manager.createTCP("127.0.0.1", 8902);
-    manager.createTCP("127.0.0.1", 8903);
     while (!event.isQuit()) {
         event.poll();
         renderer.clear(0, 0, 0, 255);
