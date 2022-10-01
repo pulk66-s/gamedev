@@ -12,7 +12,7 @@ namespace RT::Client::Conn {
     {
         message += "\n";
         boost::system::error_code error;
-        std::size_t len = this->socket.send(boost::asio::buffer(message, message.size()), 0, error);
+        this->socket.send(boost::asio::buffer(message, message.size()), 0, error);
 
         if (error) {
             std::cerr << "Error: " << error.message() << std::endl;

@@ -17,9 +17,8 @@ namespace RT::Client::Conn
     {
         try {
             boost::asio::ip::udp::endpoint sender;
-
             boost::array<char, 8192> recv_buf;
-            size_t len = socket.receive_from(boost::asio::buffer(recv_buf), sender);
+            socket.receive_from(boost::asio::buffer(recv_buf), sender);
             std::string data = recv_buf.data();
             return (data);
         } catch (std::exception &e) {
