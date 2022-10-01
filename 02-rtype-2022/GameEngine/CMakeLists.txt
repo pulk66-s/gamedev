@@ -21,6 +21,9 @@ ELSE()
     PKG_SEARCH_MODULE(SDL2_TTF REQUIRED SDL2_ttf)
 ENDIF()
 
+set(nlohmann_json_DIR cmake)
+find_package(nlohmann_json REQUIRED)
+
 if (WIN32)
     set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
     set(CMAKE_CXX_STANDARD 17)
@@ -29,12 +32,6 @@ ELSE()
     set(CMAKE_CXX_FLAGS "-lstdc++fs -std=c++17")
 ENDIF()
 
-set(nlohmann_json_DIR cmake)
-find_package(nlohmann_json REQUIRED)
-include_directories(${nlohmann_json_DIR_INCLUDE_DIRS})
-
-include_directories("src/Classes")
-
 IF (WIN32)
     include_directories(${SDL2_SOURCE_DIR}/include ${SDL2_image_SOURCE_DIR} ${SDL2_ttf_SOURCE_DIR}  ${nlohmann_json_SOURCE_DIR}/include)
     link_libraries(${SDL2_BINARY_DIR}/Debug/SDL2d.lib ${SDL2_image_BINARY_DIR}/Debug/SDL2_imaged.lib ${SDL2_ttf_BINARY_DIR}/Debug/SDL2_ttfd.lib)
@@ -42,6 +39,8 @@ ELSE()
     include_directories(${SDL2_INCLUDE_DIRS} ${SDL2_IMAGE_INCLUDE_DIRS} ${SDL2_TTF_INCLUDE_DIRS} ${SDL2_MIXER_INCLUDE_DIRS} ${SDL2_NET_INCLUDE_DIRS} ${nlohmann_json_INCLUDE_DIRS} ${nlohmann_json_SOURCE_DIR}/include)
     link_libraries(${SDL2_LIBRARIES} ${SDL2_IMAGE_LIBRARIES} ${SDL2_TTF_LIBRARIES} ${nlohmann_json_LIBRARIES})
 ENDIF()
+
+include_directories("src/Classes")
 
 add_library(GameEngine SHARED
     src/Classes/Lib/SDL2/SDL2.cpp
