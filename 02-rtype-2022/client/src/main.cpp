@@ -8,6 +8,7 @@ int main(void)
     RT::GE::Lib::SDL2::Window window("GameEngine", 0, 0, 800, 600);
     RT::GE::Lib::SDL2::Renderer renderer(window, -1, SDL_RENDERER_ACCELERATED);
     RT::GE::Lib::SDL2::Event event;
+    RT::Client::Conn::Manager manager;
 
     while (!event.isQuit()) {
         event.poll();

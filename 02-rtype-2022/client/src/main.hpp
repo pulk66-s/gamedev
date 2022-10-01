@@ -5,5 +5,6 @@
 
     #define SDL_MAIN_HANDLED
     #include "../Includes/GameEngineRendering.hpp"
+    #include "Classes/Conn/Manager.hpp"
 
 #endif
