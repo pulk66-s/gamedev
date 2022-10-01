@@ -10,7 +10,6 @@ namespace RT::Client::Conn
         boost::asio::ip::udp::resolver::query query(boost::asio::ip::udp::v4(), host, std::to_string(port));
         boost::asio::ip::udp::resolver::iterator iter = resolver.resolve(query);
         this->endpoint = *iter;
-        this->type = RT::Client::Conn::AClient::UDP;
     }
 
     std::string UDP::listen()

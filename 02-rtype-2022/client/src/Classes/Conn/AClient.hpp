@@ -14,20 +14,17 @@ class RT::Client::Conn::AClient : public RT::Client::Conn::IClient {
     std::size_t port;
     boost::asio::io_service io_service;
     std::shared_ptr<IStorage> storage = nullptr;
-    enum TYPE {
-        TCP,
-        UDP,
-        UNKNOWN
-    };
-    enum TYPE type;
+    bool isClosed = false;
 
     public:
     AClient(std::shared_ptr<IStorage> storage, std::string host="127.0.0.1", std::size_t port=5005);
     void update();
     std::string getMessage();
+    void run();
 
     virtual bool send(std::string message) = 0;
     virtual std::string listen() = 0;
+    void close();
 };
 
 #endif

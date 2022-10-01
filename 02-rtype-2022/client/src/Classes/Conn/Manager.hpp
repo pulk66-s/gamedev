@@ -9,6 +9,7 @@
     #include <string>
     #include <unordered_map>
     #include <memory>
+    #include <thread>
 
 class RT::Client::Conn::Manager {
 
@@ -17,12 +18,14 @@ class RT::Client::Conn::Manager {
     std::shared_ptr<Stack> udpStack = nullptr;
     std::unordered_map<std::string, std::shared_ptr<TCP>> tcpClients = {};
     std::unordered_map<std::string, std::shared_ptr<UDP>> udpClients = {};
+    std::unordered_map<std::string, std::shared_ptr<std::thread>> tcpThreads = {};
+    std::unordered_map<std::string, std::shared_ptr<std::thread>> udpThreads = {};
 
     public:
     Manager();
+    ~Manager();
     void createTCP(std::string ip="127.0.0.1", std::size_t port=5005);
     void createUDP(std::string ip="127.0.0.1", std::size_t port=5005);
-    
 
 };
 

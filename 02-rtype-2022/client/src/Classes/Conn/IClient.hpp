@@ -10,6 +10,7 @@ class RT::Client::Conn::IClient {
         virtual std::string getMessage() = 0;
         virtual bool send(std::string message) = 0;
         virtual std::string listen() = 0;
+        virtual void run() = 0;
 };
 
 #endif

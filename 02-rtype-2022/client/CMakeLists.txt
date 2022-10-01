@@ -24,7 +24,7 @@ SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pthread -W -Wall -Wextra")
 
 #target_include_directories(${PROJECT_NAME} PUBLIC ./src)
 include_directories("Includes/header" "Includes" "src/Classes")
-add_executable(${PROJECT_NAME} ${SRC})  
+add_executable(${PROJECT_NAME} ${SRC}) 
 set_target_properties(${PROJECT_NAME} PROPERTIES CXX_STANDARD 17)
 
 IF(WIN32)
