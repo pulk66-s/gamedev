@@ -5,9 +5,7 @@ namespace RT::Client::Conn {
     TCP::TCP(std::shared_ptr<IStorage> storage, std::string host, std::size_t port)
     : AClient(storage, host, port), socket(this->io_service)
     {
-        std::cout << "TCP::TCP" << std::endl;
         this->socket.connect(boost::asio::ip::tcp::endpoint(boost::asio::ip::address::from_string(this->host), this->port));
-        std::cout << "TCP::TCP 2" << std::endl;
     }
  
     bool TCP::send(std::string message)

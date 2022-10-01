@@ -7,14 +7,12 @@ namespace RT::Client::Conn {
         std::string message = "";
 
         for (;;) {
-            std::cout << "LISTENING" << std::endl;
             while (message == "") {
                 if (this->isClosed) {
                     return;
                 }
                 message = this->listen();
             }
-            std::cout << "RECEIVED: " << message << std::endl;
             this->storage->push(message);
             message = "";
         }

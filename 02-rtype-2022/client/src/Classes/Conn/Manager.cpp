@@ -32,7 +32,6 @@ namespace RT::Client::Conn {
 
         this->tcpClients[ip + ":" + std::to_string(port)] = client;
         this->tcpThreads[ip + ":" + std::to_string(port)] = std::make_shared<std::thread>(&TCP::run, client);
-        std::cout << "TCP CLIENT CREATED" << std::endl;
         client->send("Hello World! from TCP");
     }
 

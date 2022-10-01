@@ -11,6 +11,7 @@ int main(void)
     RT::Client::Conn::Manager manager;
 
     manager.createTCP("127.0.0.1", 8902);
+    manager.createTCP("127.0.0.1", 8903);
     while (!event.isQuit()) {
         event.poll();
         renderer.clear(0, 0, 0, 255);
