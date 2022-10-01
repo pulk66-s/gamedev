@@ -9,3 +9,5 @@ r-type_server
 *.lib
 *.dll
 *.exe
+GameEngine/build
+*.lnk
