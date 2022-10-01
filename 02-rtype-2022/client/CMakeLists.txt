@@ -15,9 +15,6 @@ set(SRC
     src/Classes/Conn/Queue.cpp
 )
 
-# set(boostAsio_DIR cmake)
-# find_package(boostAsio REQUIRED)
-# include_directories(${boostAsio_DIR_INCLUDE_DIRS})
 FIND_PACKAGE(Boost 1.71.0 REQUIRED COMPONENTS system thread regex)
 
 SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pthread -W -Wall -Wextra")
