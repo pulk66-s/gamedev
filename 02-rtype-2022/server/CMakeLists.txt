@@ -7,12 +7,8 @@ set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} cmake)
 
 set(SRC
     src/main.cpp
-    src/Classes/Conn/AClient.cpp
-    src/Classes/Conn/Manager.cpp
-    src/Classes/Conn/TCP.cpp
-    src/Classes/Conn/UDP.cpp
-    src/Classes/Conn/Stack.cpp
-    src/Classes/Conn/Queue.cpp
+    src/Classes/Conn/TCPConn.cpp
+    src/Classes/Conn/TCPServ.cpp
 )
 
 FIND_PACKAGE(Boost 1.71.0 REQUIRED COMPONENTS system thread regex)
