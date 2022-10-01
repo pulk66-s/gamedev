@@ -8,7 +8,7 @@
     #include <boost/asio.hpp>
     #include <boost/array.hpp>
 
-class RT::Client::Conn::AClient : public RT::Client::Conn::IClient {
+class RT::Serv::Conn::AClient : public RT::Serv::Conn::IClient {
     protected:
     std::string host;
     std::size_t port;

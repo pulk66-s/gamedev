@@ -4,7 +4,7 @@
     #include "ConnNamespace.hpp"
     #include <string>
 
-class RT::Client::Conn::IClient {
+class RT::Serv::Conn::IClient {
     public:
         virtual void update() = 0;
         virtual std::string getMessage() = 0;

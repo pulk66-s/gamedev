@@ -1,6 +1,6 @@
 #include "Conn/Manager.hpp"
 
-namespace RT::Client::Conn {
+namespace RT::Serv::Conn {
 
     Manager::Manager()
     {

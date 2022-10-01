@@ -1,6 +1,6 @@
 #include "Conn/Stack.hpp"
 
-namespace RT::Client::Conn {
+namespace RT::Serv::Conn {
 
     void Stack::push(std::string data) {
         this->stack.push(data);

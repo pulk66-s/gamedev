@@ -1,6 +1,6 @@
 #include "Conn/UDP.hpp"
 
-namespace RT::Client::Conn
+namespace RT::Serv::Conn
 {
 
     UDP::UDP(std::shared_ptr<IStorage> storage, std::string host, std::size_t port)

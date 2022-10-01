@@ -1,12 +1,12 @@
-#ifndef __RT_CLIENT_CONN_STACK_HPP__
-    #define __RT_CLIENT_CONN_STACK_HPP__
+#ifndef __RT_SERV_CONN_STACK_HPP__
+    #define __RT_SERV_CONN_STACK_HPP__
 
     #include "ConnNamespace.hpp"
     #include "Conn/IStorage.hpp"
     #include <stack>
     #include <string>
 
-class RT::Client::Conn::Stack : public RT::Client::Conn::IStorage {
+class RT::Serv::Conn::Stack : public RT::Serv::Conn::IStorage {
 
     private:
     std::stack<std::string> stack = {};

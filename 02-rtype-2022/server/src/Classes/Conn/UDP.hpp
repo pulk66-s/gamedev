@@ -1,5 +1,5 @@
-#ifndef __RT_CLIENT_CONN_UDP_HPP__
-    #define __RT_CLIENT_CONN_UDP_HPP__
+#ifndef __RT_SERV_CONN_UDP_HPP__
+    #define __RT_SERV_CONN_UDP_HPP__
 
     #include <boost/asio.hpp>
     #include <boost/array.hpp>
@@ -10,7 +10,7 @@
     #include "Conn/IStorage.hpp"
     #include "ConnNamespace.hpp"
 
-class RT::Client::Conn::UDP : public RT::Client::Conn::AClient {
+class RT::Serv::Conn::UDP : public RT::Serv::Conn::AClient {
     private:
     boost::asio::ip::udp::socket socket;
     boost::asio::ip::udp::endpoint endpoint;

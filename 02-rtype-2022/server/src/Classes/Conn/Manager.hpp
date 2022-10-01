@@ -1,5 +1,5 @@
-#ifndef __RT_CLIENT_CONN_MANAGER_HPP__
-    #define __RT_CLIENT_CONN_MANAGER_HPP__
+#ifndef __RT_SERV_CONN_MANAGER_HPP__
+    #define __RT_SERV_CONN_MANAGER_HPP__
 
     #include "ConnNamespace.hpp"
     #include "Conn/Stack.hpp"
@@ -11,7 +11,7 @@
     #include <memory>
     #include <thread>
 
-class RT::Client::Conn::Manager {
+class RT::Serv::Conn::Manager {
 
     private:
     std::shared_ptr<Queue> tcpQueue = nullptr;

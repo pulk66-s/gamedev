@@ -1,6 +1,6 @@
 #include "Conn/TCP.hpp"
 
-namespace RT::Client::Conn {
+namespace RT::Serv::Conn {
 
     TCP::TCP(std::shared_ptr<IStorage> storage, std::string host, std::size_t port)
     : AClient(storage, host, port), socket(this->io_service)
