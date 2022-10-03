@@ -1,6 +1,6 @@
-#include "Object/Scene/Home.hpp"
+#include "Scene/Home.hpp"
 
-namespace RT::Client::Object::Scene {
+namespace RT::GE::Scene {
 
     Home::Home(GE::Lib::SDL2::Renderer &renderer)
     : AScene(renderer)

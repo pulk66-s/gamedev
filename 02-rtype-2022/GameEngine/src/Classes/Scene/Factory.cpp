@@ -1,6 +1,6 @@
-#include "Object/Scene/Factory.hpp"
+#include "Scene/Factory.hpp"
 
-namespace RT::Client::Object::Scene {
+namespace RT::GE::Scene {
 
     std::shared_ptr<AScene> Factory::createScene(const std::string &name, GE::Lib::SDL2::Renderer &renderer)
     {

@@ -1,6 +1,6 @@
-#include "Object/Scene/Manager.hpp"
+#include "Scene/Manager.hpp"
 
-namespace RT::Client::Object::Scene {
+namespace RT::GE::Scene {
 
     Manager::Manager(GE::Lib::SDL2::Renderer &renderer)
     : renderer(renderer)

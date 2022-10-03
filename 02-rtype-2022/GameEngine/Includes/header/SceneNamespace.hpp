@@ -1,7 +1,7 @@
-#ifndef __RT_CLIENT_OBJECTNAMESPACE_HPP__
-    #define __RT_CLIENT_OBJECTNAMESPACE_HPP__
+#ifndef __RT_GE_SCENENAMESPACE_HPP__
+    #define __RT_GE_SCENENAMESPACE_HPP__
 
-namespace RT::Client::Object {
+namespace RT::GE {
     namespace Scene {
         class IScene;
         class Home;

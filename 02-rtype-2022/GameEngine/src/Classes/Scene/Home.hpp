@@ -1,11 +1,12 @@
 #ifndef __RT_CLIENT_OBJECT_SCENE_HOME_HPP__
     #define __RT_CLIENT_OBJECT_SCENE_HOME_HPP__
 
-    #include <GameEngineRendering.hpp>
-    #include "ObjectNamespace.hpp"
-    #include "Object/Scene/AScene.hpp"
+    #include "Lib/SDL2/Graphic/Text.hpp"
+    #include "SceneNamespace.hpp"
+    #include "Scene/AScene.hpp"
+    #include <memory>
 
-namespace RT::Client::Object::Scene
+namespace RT::GE::Scene
 {
     class Home : public AScene
     {

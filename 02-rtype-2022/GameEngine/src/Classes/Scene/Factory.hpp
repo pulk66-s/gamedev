@@ -1,14 +1,14 @@
 #ifndef __RT_CLIENT_OBJECT_SCENE_FACTORY_HPP__
     #define __RT_CLIENT_OBJECT_SCENE_FACTORY_HPP__
 
-    #include "Object/Scene/AScene.hpp"
-    #include "Object/Scene/Home.hpp"
-    #include "Object/Scene/Manager.hpp"
-    #include "ObjectNamespace.hpp"
+    #include "Scene/AScene.hpp"
+    #include "Scene/Home.hpp"
+    #include "Scene/Manager.hpp"
+    #include "SceneNamespace.hpp"
     #include <memory>
-    #include <GameEngineRendering.hpp>
+    #include "Lib/SDL2/Renderer.hpp"
 
-namespace RT::Client::Object::Scene
+namespace RT::GE::Scene
 {
     class Factory
     {

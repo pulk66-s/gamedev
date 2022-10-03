@@ -1,6 +1,6 @@
-#include "Object/Scene/AScene.hpp"
+#include "Scene/AScene.hpp"
 
-namespace RT::Client::Object::Scene {
+namespace RT::GE::Scene {
 
     AScene::AScene(GE::Lib::SDL2::Renderer &renderer)
     : renderer(renderer)

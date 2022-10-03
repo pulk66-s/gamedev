@@ -1,11 +1,11 @@
 #ifndef __RT_CLIENT_OBJECT_SCENE_ASCENE_HPP__
     #define __RT_CLIENT_OBJECT_SCENE_ASCENE_HPP__
 
-    #include "ObjectNamespace.hpp"
-    #include "Object/Scene/IScene.hpp"
+    #include "SceneNamespace.hpp"
+    #include "Scene/IScene.hpp"
     #include <GameEngineRendering.hpp>
 
-namespace RT::Client::Object::Scene
+namespace RT::GE::Scene
 {
     class AScene : public IScene
     {

@@ -65,4 +65,8 @@ add_library(GameEngine SHARED
     src/Classes/ECS/Components/Position.cpp
     src/Classes/ECS/Components/Movable.cpp
     src/Classes/ECS/Components/SpriteSheet.cpp
+    src/Classes/Scene/AScene.cpp
+    src/Classes/Scene/Factory.cpp
+    src/Classes/Scene/Home.cpp
+    src/Classes/Scene/Manager.cpp
 )
