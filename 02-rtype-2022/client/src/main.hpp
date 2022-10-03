@@ -7,5 +7,6 @@
     #include "../Includes/GameEngineRendering.hpp"
     #include "Classes/Conn/Manager.hpp"
     #include "Classes/Conn/Queue.hpp"
+    #include "Classes/Object/Scene/Manager.hpp"
 
 #endif

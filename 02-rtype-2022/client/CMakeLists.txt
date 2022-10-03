@@ -13,6 +13,10 @@ set(SRC
     src/Classes/Conn/UDP.cpp
     src/Classes/Conn/Stack.cpp
     src/Classes/Conn/Queue.cpp
+    src/Classes/Object/Scene/AScene.cpp
+    src/Classes/Object/Scene/Home.cpp
+    src/Classes/Object/Scene/Factory.cpp
+    src/Classes/Object/Scene/Manager.cpp
 )
 
 FIND_PACKAGE(Boost 1.71.0 REQUIRED COMPONENTS system thread regex)

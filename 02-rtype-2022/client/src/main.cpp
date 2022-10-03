@@ -11,6 +11,7 @@ int main(void)
     RT::Client::Conn::Manager manager;
     std::shared_ptr<RT::Client::Conn::Queue> tcpQueue = manager.getTCPQueue();
     std::shared_ptr<RT::Client::Conn::Stack> udpStack = manager.getUDPStack();
+    RT::Client::Object::Scene::Manager sceneManager(renderer);
 
     manager.createUDP("127.0.0.1", 8999);
     manager.get("udp", "127.0.0.1", 8999)->send("Hello World! from UDP");
@@ -20,7 +21,9 @@ int main(void)
             std::cout << "UDP: " << message << std::endl;
         }
         event.poll();
+        sceneManager.update();
         renderer.clear(0, 0, 0, 255);
+        sceneManager.render();
         renderer.render();
     }
     std::cout << "Hello World!" << std::endl;
