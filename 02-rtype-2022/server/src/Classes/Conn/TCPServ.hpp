@@ -11,15 +11,15 @@
 class RT::Serv::Conn::TCPServ
 {
     private:
-    boost::asio::io_context io_context;
-    boost::asio::ip::tcp::acceptor acceptor;
-    std::optional<boost::asio::ip::tcp::socket> socket;
-    int port = 0;
+        boost::asio::io_context io_context;
+        boost::asio::ip::tcp::acceptor acceptor;
+        std::optional<boost::asio::ip::tcp::socket> socket;
+        int port = 0;
 
     public:
-    TCPServ(int port);
-    void async_accept();
-    void run();
+        TCPServ(int port);
+        void async_accept();
+        void run();
 };
 
 #endif

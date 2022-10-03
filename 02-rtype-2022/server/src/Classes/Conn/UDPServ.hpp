@@ -10,12 +10,12 @@
 class RT::Serv::Conn::UDPServ
 {
     private:
-    boost::asio::io_context io_context;
-    int port;
+        boost::asio::io_context io_context;
+        int port;
 
     public:
-    UDPServ(int port);
-    void async_accept();
+        UDPServ(int port);
+        void async_accept();
 };
 
 #endif

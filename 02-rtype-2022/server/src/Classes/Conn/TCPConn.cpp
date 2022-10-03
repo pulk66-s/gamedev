@@ -31,7 +31,8 @@ namespace RT::Serv::Conn {
         });
     }
 
-    void TCPConn::onError() {
+    void TCPConn::onError()
+    {
         std::cout << "TCPConn::onError()" << std::endl;
     }
 
