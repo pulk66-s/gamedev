@@ -4,6 +4,8 @@
 namespace RT::Serv::Conn {
     class TCPServ;
     class TCPConn;
+    class UDPServ;
+    class UDPConn;
 };
 
 #endif

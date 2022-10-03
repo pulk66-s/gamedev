@@ -12,8 +12,8 @@ int main(void)
     std::shared_ptr<RT::Client::Conn::Queue> queue = manager.getTCPQueue();
     std::shared_ptr<RT::Client::Conn::Stack> stack = manager.getUDPStack();
 
-    manager.createTCP("127.0.0.1", 8999);
-    manager.get("tcp", "127.0.0.1", 8999)->send("Hello World! from TCO");
+    manager.createUDP("127.0.0.1", 8999);
+    manager.get("udp", "127.0.0.1", 8999)->send("Hello World! from UDP");
     while (!event.isQuit()) {
         std::string message = queue->pop();
         if (message != "") {
