@@ -1,17 +1,17 @@
 #ifndef __RT_CLIENT_CONN_MANAGER_HPP__
     #define __RT_CLIENT_CONN_MANAGER_HPP__
 
-    #include "ConnNamespace.hpp"
-    #include "Conn/Stack.hpp"
-    #include "Conn/Queue.hpp"
-    #include "Conn/TCP.hpp"
-    #include "Conn/UDP.hpp"
+    #include "NetworkNamespace.hpp"
+    #include "Network/Stack.hpp"
+    #include "Network/Queue.hpp"
+    #include "Network/TCP.hpp"
+    #include "Network/UDP.hpp"
     #include <string>
     #include <unordered_map>
     #include <memory>
     #include <thread>
 
-class RT::Client::Conn::Manager {
+class RT::GE::Network::Manager {
 
     private:
     std::shared_ptr<Queue> tcpQueue = nullptr;

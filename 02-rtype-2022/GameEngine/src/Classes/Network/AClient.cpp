@@ -1,6 +1,6 @@
-#include "Conn/AClient.hpp"
+#include "Network/AClient.hpp"
 
-namespace RT::Client::Conn {
+namespace RT::GE::Network {
 
     void AClient::update()
     {

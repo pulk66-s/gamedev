@@ -1,14 +1,14 @@
 #ifndef __ACLIENT_HPP__
     #define __ACLIENT_HPP__
 
-    #include "ConnNamespace.hpp"
-    #include "Conn/IClient.hpp"
-    #include "Conn/IStorage.hpp"
+    #include "NetworkNamespace.hpp"
+    #include "Network/IClient.hpp"
+    #include "Network/IStorage.hpp"
     #include <iostream>
     #include <boost/asio.hpp>
     #include <boost/array.hpp>
 
-class RT::Client::Conn::AClient : public RT::Client::Conn::IClient {
+class RT::GE::Network::AClient : public RT::GE::Network::IClient {
     protected:
     std::string host;
     std::size_t port;

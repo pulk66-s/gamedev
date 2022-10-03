@@ -1,6 +1,6 @@
-#include "Conn/Queue.hpp"
+#include "Network/Queue.hpp"
 
-namespace RT::Client::Conn {
+namespace RT::GE::Network {
 
     void Queue::push(std::string data) {
         this->queue.push(data);

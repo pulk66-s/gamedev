@@ -1,13 +1,13 @@
 #ifndef __RT_SERV_CONN_UDP_HPP__
     #define __RT_SERV_CONN_UDP_HPP__
 
-    #include "ConnNamespace.hpp"
+    #include "NetworkNamespace.hpp"
     #include <memory>
     #include <boost/asio.hpp>
     #include <iostream>
     #include <optional>
 
-class RT::Serv::Conn::UDPServ
+class RT::GE::Network::UDPServ
 {
     private:
         boost::asio::io_context io_context;

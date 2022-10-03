@@ -1,14 +1,14 @@
 #ifndef __RT_SERV_CONN_TCP_HPP__
     #define __RT_SERV_CONN_TCP_HPP__
 
-    #include "ConnNamespace.hpp"
-    #include "Conn/TCPConn.hpp"
+    #include "NetworkNamespace.hpp"
+    #include "Network/TCPConn.hpp"
     #include <memory>
     #include <boost/asio.hpp>
     #include <iostream>
     #include <optional>
 
-class RT::Serv::Conn::TCPServ
+class RT::GE::Network::TCPServ
 {
     private:
         boost::asio::io_context io_context;

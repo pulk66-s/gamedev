@@ -3,10 +3,9 @@
 
     #include <iostream>
     #include <GameEngineScene.hpp>
+    #include <GameEngineNetwork.hpp>
 
     #define SDL_MAIN_HANDLED
     #include "../Includes/GameEngineRendering.hpp"
-    #include "Classes/Conn/Manager.hpp"
-    #include "Classes/Conn/Queue.hpp"
 
 #endif

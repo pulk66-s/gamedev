@@ -1,6 +1,6 @@
-#include "Conn/Stack.hpp"
+#include "Network/Stack.hpp"
 
-namespace RT::Client::Conn {
+namespace RT::GE::Network {
 
     void Stack::push(std::string data) {
         this->stack.push(data);

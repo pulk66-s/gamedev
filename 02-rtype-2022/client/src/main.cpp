@@ -8,9 +8,9 @@ int main(void)
     RT::GE::Lib::SDL2::Window window("GameEngine", 0, 0, 800, 600);
     RT::GE::Lib::SDL2::Renderer renderer(window, -1, SDL_RENDERER_ACCELERATED);
     RT::GE::Lib::SDL2::Event event;
-    RT::Client::Conn::Manager manager;
-    std::shared_ptr<RT::Client::Conn::Queue> tcpQueue = manager.getTCPQueue();
-    std::shared_ptr<RT::Client::Conn::Stack> udpStack = manager.getUDPStack();
+    RT::GE::Network::Manager manager;
+    std::shared_ptr<RT::GE::Network::Queue> tcpQueue = manager.getTCPQueue();
+    std::shared_ptr<RT::GE::Network::Stack> udpStack = manager.getUDPStack();
     RT::GE::Scene::Manager sceneManager(renderer);
 
     manager.createUDP("127.0.0.1", 8999);

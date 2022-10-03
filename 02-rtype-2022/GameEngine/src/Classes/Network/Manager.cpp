@@ -1,6 +1,6 @@
-#include "Conn/Manager.hpp"
+#include "Network/Manager.hpp"
 
-namespace RT::Client::Conn {
+namespace RT::GE::Network {
 
     Manager::Manager()
     {

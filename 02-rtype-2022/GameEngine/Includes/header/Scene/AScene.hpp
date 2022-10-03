@@ -3,7 +3,7 @@
 
     #include "SceneNamespace.hpp"
     #include "Scene/IScene.hpp"
-    #include <GameEngineRendering.hpp>
+    #include "Lib/SDL2/Renderer.hpp"
 
 namespace RT::GE::Scene
 {

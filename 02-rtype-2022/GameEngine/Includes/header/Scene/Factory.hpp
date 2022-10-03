@@ -6,7 +6,7 @@
     #include "Scene/Manager.hpp"
     #include "SceneNamespace.hpp"
     #include <memory>
-    #include <GameEngineRendering.hpp>
+    #include "Lib/SDL2/Renderer.hpp"
 
 namespace RT::GE::Scene
 {

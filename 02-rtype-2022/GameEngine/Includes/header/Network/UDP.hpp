@@ -6,11 +6,11 @@
     #include <string>
     #include <queue>
     #include <memory>
-    #include "Conn/AClient.hpp"
-    #include "Conn/IStorage.hpp"
-    #include "ConnNamespace.hpp"
+    #include "Network/AClient.hpp"
+    #include "Network/IStorage.hpp"
+    #include "NetworkNamespace.hpp"
 
-class RT::Client::Conn::UDP : public RT::Client::Conn::AClient {
+class RT::GE::Network::UDP : public RT::GE::Network::AClient {
     private:
     boost::asio::ip::udp::socket socket;
     boost::asio::ip::udp::endpoint endpoint;

@@ -1,13 +1,13 @@
 #ifndef __RT_SERV_CONN_TCP_CONN_HPP__
     #define __RT_SERV_CONN_TCP_CONN_HPP__
 
-    #include "ConnNamespace.hpp"
+    #include "NetworkNamespace.hpp"
     #include <iostream>
     #include <boost/asio.hpp>
     #include <queue>
     #include <string>
 
-class RT::Serv::Conn::TCPConn : public std::enable_shared_from_this<TCPConn>
+class RT::GE::Network::TCPConn : public std::enable_shared_from_this<TCPConn>
 {
     private:
         boost::asio::ip::tcp::socket socket;

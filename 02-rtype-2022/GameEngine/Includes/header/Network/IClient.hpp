@@ -1,10 +1,10 @@
 #ifndef __I_CLIENT_HPP__
     #define __I_CLIENT_HPP__
 
-    #include "ConnNamespace.hpp"
+    #include "NetworkNamespace.hpp"
     #include <string>
 
-class RT::Client::Conn::IClient {
+class RT::GE::Network::IClient {
     public:
         virtual void update() = 0;
         virtual std::string getMessage() = 0;

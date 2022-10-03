@@ -82,3 +82,16 @@ add_library(GameEngineScene SHARED
     src/Classes/Scene/Home.cpp
     src/Classes/Scene/Manager.cpp
 )
+
+add_library(GameEngineNetwork SHARED
+    src/Classes/Network/AClient.cpp
+    src/Classes/Network/AServer.cpp
+    src/Classes/Network/Manager.cpp
+    src/Classes/Network/TCPServer.cpp
+    src/Classes/Network/UDP.cpp
+    src/Classes/Network/TCP.cpp
+    src/Classes/Network/Queue.cpp
+    src/Classes/Network/Stack.cpp
+    src/Classes/Network/TCPConn.cpp
+    src/Classes/Network/UDPServer.cpp
+)

@@ -1,6 +1,6 @@
-#include "Conn/UDPServ.hpp"
+#include "Network/UDPServ.hpp"
 
-namespace RT::Serv::Conn
+namespace RT::GE::Network
 {
     UDPServ::UDPServ(int port)
     {

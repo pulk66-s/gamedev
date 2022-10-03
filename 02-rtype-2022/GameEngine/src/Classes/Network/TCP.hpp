@@ -1,8 +1,9 @@
 #ifndef __RT_CLIENT_CONN_TCP_HPP__
     #define __RT_CLIENT_CONN_TCP_HPP__
 
-    #include "ConnNamespace.hpp"
-    #include "Conn/AClient.hpp"
+    #include "NetworkNamespace.hpp"
+    #include "Network/AClient.hpp"
+    #include "Network/IClient.hpp"
     #include <boost/asio.hpp>
     #include <boost/array.hpp>
     #include <string>
@@ -10,7 +11,7 @@
     #include <memory>
     #include <queue>
 
-class RT::Client::Conn::TCP : public RT::Client::Conn::AClient {
+class RT::GE::Network::TCP : public RT::GE::Network::AClient {
 
     private:
     boost::asio::ip::tcp::socket socket;

@@ -1,6 +1,6 @@
-#include "Conn/TCPConn.hpp"
+#include "Network/TCPConn.hpp"
 
-namespace RT::Serv::Conn {
+namespace RT::GE::Network {
 
     TCPConn::TCPConn(boost::asio::ip::tcp::socket&& socket)
     : socket(std::move(socket))
