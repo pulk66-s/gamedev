@@ -2,7 +2,7 @@
 
 namespace RT::GE::Scene {
 
-    Home::Home(GE::Lib::SDL2::Renderer &renderer)
+    Home::Home(GE::Lib::SDL2::Graphic::Renderer &renderer)
     : AScene(renderer)
     {
         this->text = std::make_shared<GE::Lib::SDL2::Graphic::Text>(

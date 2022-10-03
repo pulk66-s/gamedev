@@ -6,8 +6,8 @@ int main(void)
     RT::GE::Lib::SDL2::SDL2 sdl2;
     RT::GE::Lib::SDL2::Graphic::SpriteManager spriteManager;
     RT::GE::Lib::SDL2::Window window("GameEngine", 0, 0, 800, 600);
-    RT::GE::Lib::SDL2::Renderer renderer(window, -1, SDL_RENDERER_ACCELERATED);
-    RT::GE::Lib::SDL2::Event event;
+    RT::GE::Lib::SDL2::Graphic::Renderer renderer(window, -1, SDL_RENDERER_ACCELERATED);
+    RT::GE::Lib::SDL2::Window::Event event;
     RT::Client::Conn::Manager manager;
     std::shared_ptr<RT::Client::Conn::Queue> tcpQueue = manager.getTCPQueue();
     std::shared_ptr<RT::Client::Conn::Stack> udpStack = manager.getUDPStack();

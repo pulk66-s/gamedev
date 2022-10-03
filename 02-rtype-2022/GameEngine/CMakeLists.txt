@@ -44,8 +44,7 @@ include_directories("src/Classes")
 
 add_library(GameEngineRendering SHARED
     src/Classes/Lib/SDL2/SDL2.cpp
-    src/Classes/Lib/SDL2/Renderer.cpp
-    src/Classes/Lib/SDL2/Window.cpp
+    src/Classes/Lib/SDL2/Graphic/Renderer.cpp
     src/Classes/Lib/SDL2/Graphic/Image.cpp
     src/Classes/Lib/SDL2/Graphic/SpriteManager.cpp
     src/Classes/Lib/SDL2/Graphic/SpriteSheet.cpp
@@ -54,8 +53,9 @@ add_library(GameEngineRendering SHARED
     src/Classes/Lib/SDL2/Graphic/Texture.cpp
 )
 
-add_library(GameEngineEvent SHARED
-    src/Classes/Lib/SDL2/Event.cpp
+add_library(GameEngineWindow SHARED
+    src/Classes/Lib/SDL2/Window/Window.cpp
+    src/Classes/Lib/SDL2/Window/Event.cpp
 )
 
 add_library(GameEngineUtils SHARED

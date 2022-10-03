@@ -29,7 +29,7 @@ IF(WIN32)
         ${PROJECT_NAME}
         ${CMAKE_SOURCE_DIR}/lib/GameEngineRendering.lib
         ${CMAKE_SOURCE_DIR}/lib/GameEngineUtils.lib
-        ${CMAKE_SOURCE_DIR}/lib/GameEngineEvent.lib
+        ${CMAKE_SOURCE_DIR}/lib/GameEngineWindow.lib
         ${CMAKE_SOURCE_DIR}/lib/GameEngineECS.lib
         ${CMAKE_SOURCE_DIR}/lib/GameEngineScene.lib
     )
@@ -38,7 +38,7 @@ ELSE()
         ${PROJECT_NAME}
         ${CMAKE_SOURCE_DIR}/lib/libGameEngineRendering.so
         ${CMAKE_SOURCE_DIR}/lib/libGameEngineUtils.so
-        ${CMAKE_SOURCE_DIR}/lib/libGameEngineEvent.so
+        ${CMAKE_SOURCE_DIR}/lib/libGameEngineWindow.so
         ${CMAKE_SOURCE_DIR}/lib/libGameEngineECS.so
         ${CMAKE_SOURCE_DIR}/lib/libGameEngineScene.so
     )

@@ -9,7 +9,7 @@
 
 namespace RT::GE::ECS {
 
-    EntityManager::EntityManager(ComponentManager &componentManager, Lib::SDL2::Renderer &renderer, Lib::SDL2::Graphic::SpriteManager &spriteManager)
+    EntityManager::EntityManager(ComponentManager &componentManager, Lib::SDL2::Graphic::Renderer &renderer, Lib::SDL2::Graphic::SpriteManager &spriteManager)
     : componentManager(componentManager), renderer(renderer), spriteManager(spriteManager) {
         const std::string objectPath = "assets/object";
         for (const auto& entry : std::filesystem::directory_iterator(objectPath)) {

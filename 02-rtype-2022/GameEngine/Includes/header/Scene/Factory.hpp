@@ -6,14 +6,14 @@
     #include "Scene/Manager.hpp"
     #include "SceneNamespace.hpp"
     #include <memory>
-    #include <GameEngineRendering.hpp>
+    #include "Lib/SDL2/Graphic/Renderer.hpp"
 
 namespace RT::GE::Scene
 {
     class Factory
     {
         public:
-        static std::shared_ptr<AScene> createScene(const std::string &name, GE::Lib::SDL2::Renderer &renderer);
+        static std::shared_ptr<AScene> createScene(const std::string &name, GE::Lib::SDL2::Graphic::Renderer &renderer);
     };
 }
 

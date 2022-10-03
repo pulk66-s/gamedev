@@ -1,6 +1,6 @@
 #include "Event.hpp"
 
-namespace RT::GE::Lib::SDL2 {
+namespace RT::GE::Lib::SDL2::Window {
 
     Event::Event() {
         this->event = SDL_Event();

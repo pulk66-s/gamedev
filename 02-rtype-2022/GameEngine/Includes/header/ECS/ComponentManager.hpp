@@ -15,7 +15,7 @@
     #include "ECS/Components/AComponent.hpp"
     #include "ECS/Components/SpriteSheet.hpp"
     #include "Lib/SDL2/Graphic/SpriteManager.hpp"
-    #include "Lib/SDL2/Renderer.hpp"
+    #include "Lib/SDL2/Graphic/Renderer.hpp"
 
     #include <unordered_map>
     #include <memory>

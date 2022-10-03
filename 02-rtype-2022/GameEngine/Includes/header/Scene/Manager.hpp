@@ -5,7 +5,7 @@
     #include "Scene/IScene.hpp"
     #include "Scene/Factory.hpp"
     #include <memory>
-    #include <GameEngineRendering.hpp>
+    #include "Lib/SDL2/Graphic/Renderer.hpp"
 
 namespace RT::GE::Scene
 {
@@ -13,10 +13,10 @@ namespace RT::GE::Scene
     {
         private:
         std::shared_ptr<AScene> currentScene;
-        GE::Lib::SDL2::Renderer &renderer;
+        GE::Lib::SDL2::Graphic::Renderer &renderer;
 
         public:
-        Manager(GE::Lib::SDL2::Renderer &renderer);
+        Manager(GE::Lib::SDL2::Graphic::Renderer &renderer);
         void render();
         void update();
     };
