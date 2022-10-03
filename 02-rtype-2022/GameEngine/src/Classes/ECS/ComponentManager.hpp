@@ -1,0 +1,28 @@
+#ifndef __RT_GE_ECS_COMPONENT_MANAGER_HPP__
+    #define __RT_GE_ECS_COMPONENT_MANAGER_HPP__
+
+    #include "ECSNamespace.hpp"
+    #include "ECS/Entity.hpp"
+    #include "ECS/Components/Position.hpp"
+    #include "ECS/Components/AComponent.hpp"
+    #include "ECS/Components/SpriteSheet.hpp"
+    #include "Lib/SDL2/Graphic/SpriteManager.hpp"
+    #include "Lib/SDL2/Renderer.hpp"
+
+    #include <unordered_map>
+    #include <typeindex>
+
+class RT::GE::ECS::ComponentManager {
+
+    private:
+    Lib::SDL2::Renderer &renderer;
+    Lib::SDL2::Graphic::SpriteManager &spriteManager;
+    std::unordered_map<std::type_index, std::unordered_map<Entity, Components::AComponent, Entity::HashFunction>> components;
+
+    public:
+    ComponentManager(Lib::SDL2::Renderer &renderer, Lib::SDL2::Graphic::SpriteManager &spriteManager);
+    // template<typename T>
+    // void resgisterComponent<T>();
+};
+
+#endif
