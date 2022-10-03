@@ -2,7 +2,7 @@
     #define __PA_LIB_SDL2_SPRITESHEET_HPP__
 
     #include "Lib/SDL2Namespace.hpp"
-    #include "Lib/SDL2/Renderer.hpp"
+    #include "Lib/SDL2/Graphic/Renderer.hpp"
     #include "Lib/SDL2/Graphic/Texture.hpp"
     #include "Lib/SDL2/Graphic/SpriteManager.hpp"
     #include "Utils/Vector2.hpp"

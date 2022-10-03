@@ -30,11 +30,11 @@ class RT::GE::ECS::EntityManager {
     private:
     std::unordered_set<Entity, Entity::HashFunction> entities;
     ComponentManager &componentManager;
-    Lib::SDL2::Renderer &renderer;
+    Lib::SDL2::Graphic::Renderer &renderer;
     Lib::SDL2::Graphic::SpriteManager &spriteManager;
 
     public:
-    EntityManager(ComponentManager &componentManager, Lib::SDL2::Renderer &renderer, Lib::SDL2::Graphic::SpriteManager &spriteManager);
+    EntityManager(ComponentManager &componentManager, Lib::SDL2::Graphic::Renderer &renderer, Lib::SDL2::Graphic::SpriteManager &spriteManager);
     Entity createEntity(std::string name);
 
 };

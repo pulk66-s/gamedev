@@ -3,7 +3,7 @@
 namespace RT::GE::ECS::Components {
 
     SpriteSheet::SpriteSheet(
-        Lib::SDL2::Renderer &renderer,
+        Lib::SDL2::Graphic::Renderer &renderer,
         Lib::SDL2::Graphic::SpriteManager &spriteManager,
         std::string path,
         Utils::Vector2<int> nbSprite,

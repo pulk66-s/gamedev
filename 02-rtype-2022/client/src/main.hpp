@@ -4,8 +4,10 @@
     #include <iostream>
     #include <GameEngineScene.hpp>
     #include <GameEngineNetwork.hpp>
+    #include <GameEngineRendering.hpp>
+    #include <GameEngineInput.hpp>
+    #include <GameEngineWindow.hpp>
 
     #define SDL_MAIN_HANDLED
-    #include "../Includes/GameEngineRendering.hpp"
 
 #endif

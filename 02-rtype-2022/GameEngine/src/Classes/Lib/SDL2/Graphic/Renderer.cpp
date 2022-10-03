@@ -1,8 +1,8 @@
-#include "Lib/SDL2/Renderer.hpp"
+#include "Lib/SDL2/Graphic/Renderer.hpp"
 
-namespace RT::GE::Lib::SDL2 {
-    
-    Renderer::Renderer(Window &window, int index, Uint32 flags)
+namespace RT::GE::Lib::SDL2::Graphic {
+
+    Renderer::Renderer(Window::Window &window, int index, Uint32 flags)
     {
         this->renderer = SDL_CreateRenderer(window.getWindow(), index, flags);
         SDL_SetRenderDrawBlendMode(this->renderer, SDL_BLENDMODE_BLEND);
@@ -11,7 +11,7 @@ namespace RT::GE::Lib::SDL2 {
             exit(1);
         }
     }
-    
+
     Renderer::~Renderer()
     {
         SDL_DestroyRenderer(this->renderer);

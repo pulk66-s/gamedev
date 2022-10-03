@@ -5,8 +5,8 @@
 
     #include "Lib/SDL2/SDL2.hpp"
     #include "Lib/SDL2/Window.hpp"
-    #include "Lib/SDL2/Renderer.hpp"
-    #include "Lib/SDL2/Event.hpp"
+    #include "Lib/SDL2/Graphic/Renderer.hpp"
+    #include "Lib/SDL2/Window/Event.hpp"
     #include "Lib/SDL2/Graphic/Text.hpp"
     #include "Lib/SDL2/Graphic/SpriteSheet.hpp"
     #include "Lib/SDL2/Graphic/SpriteManager.hpp"

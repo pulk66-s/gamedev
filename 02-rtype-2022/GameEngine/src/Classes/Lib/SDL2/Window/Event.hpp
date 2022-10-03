@@ -10,7 +10,7 @@
     #endif
 
 
-class RT::GE::Lib::SDL2::Event {
+class RT::GE::Lib::SDL2::Window::Event {
     private:
     SDL_Event event;
     bool isQuitEvent = false;

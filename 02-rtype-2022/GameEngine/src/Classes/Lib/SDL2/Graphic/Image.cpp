@@ -3,7 +3,7 @@
 namespace RT::GE::Lib::SDL2::Graphic {
 
     Image::Image(
-        Event &event, Renderer &renderer, SpriteManager &spriteManager,
+        Window::Event &event, Renderer &renderer, SpriteManager &spriteManager,
         std::string path, Utils::Vector2<int> dim, Utils::Vector2<int> pos
     ) : event(event), renderer(renderer) {
         this->path = path;

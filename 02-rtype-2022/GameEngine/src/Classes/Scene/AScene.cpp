@@ -2,7 +2,7 @@
 
 namespace RT::GE::Scene {
 
-    AScene::AScene(GE::Lib::SDL2::Renderer &renderer)
+    AScene::AScene(GE::Lib::SDL2::Graphic::Renderer &renderer)
     : renderer(renderer)
     {
     }

@@ -27,6 +27,7 @@ IF(WIN32)
         ${CMAKE_SOURCE_DIR}/lib/GameEngineECS.lib
         ${CMAKE_SOURCE_DIR}/lib/GameEngineScene.lib
         ${CMAKE_SOURCE_DIR}/lib/GameEngineNetwork.lib
+        ${CMAKE_SOURCE_DIR}/lib/GameEngineWindow.lib
     )
 ELSE()
     target_link_libraries(
@@ -37,5 +38,6 @@ ELSE()
         ${CMAKE_SOURCE_DIR}/lib/libGameEngineECS.so
         ${CMAKE_SOURCE_DIR}/lib/libGameEngineScene.so
         ${CMAKE_SOURCE_DIR}/lib/libGameEngineNetwork.so
+        ${CMAKE_SOURCE_DIR}/lib/libGameEngineWindow.so
     )
 ENDIF()

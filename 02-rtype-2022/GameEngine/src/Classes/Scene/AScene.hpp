@@ -3,7 +3,7 @@
 
     #include "SceneNamespace.hpp"
     #include "Scene/IScene.hpp"
-    #include "Lib/SDL2/Renderer.hpp"
+    #include "Lib/SDL2/Graphic/Renderer.hpp"
 
 namespace RT::GE::Scene
 {
@@ -13,10 +13,10 @@ namespace RT::GE::Scene
         std::string wantChangeScene = "";
 
         protected:
-        GE::Lib::SDL2::Renderer &renderer;
+        GE::Lib::SDL2::Graphic::Renderer &renderer;
 
         public:
-        AScene(GE::Lib::SDL2::Renderer &renderer);
+        AScene(GE::Lib::SDL2::Graphic::Renderer &renderer);
         virtual void update() = 0;
         virtual void render() = 0;
         virtual void init() = 0;

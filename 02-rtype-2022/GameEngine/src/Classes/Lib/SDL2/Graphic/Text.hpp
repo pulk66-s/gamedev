@@ -2,7 +2,7 @@
     #define __LIB_SDL2_TEXT_HPP__
 
     #include "Lib/SDL2Namespace.hpp"
-    #include "Lib/SDL2/Renderer.hpp"
+    #include "Lib/SDL2/Graphic/Renderer.hpp"
     #include "Utils/Vector2.hpp"
     #ifdef _WIN32
         #include <SDL.h>
