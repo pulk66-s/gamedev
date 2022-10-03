@@ -23,7 +23,7 @@ buildGameEngine() {
     cd build
     cmake ../
     make
-    cp libGameEngine.so ../../client/lib/
+    cp *.so ../../client/lib/
     cp -r ../Includes ../../client/
     cd ../../
 }

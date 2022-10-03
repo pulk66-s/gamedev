@@ -27,11 +27,19 @@ set_target_properties(${PROJECT_NAME} PROPERTIES CXX_STANDARD 17)
 IF(WIN32)
     target_link_libraries(
         ${PROJECT_NAME}
-        ${CMAKE_SOURCE_DIR}/lib/GameEngine.lib
+        ${CMAKE_SOURCE_DIR}/lib/GameEngineRendering.lib
+        ${CMAKE_SOURCE_DIR}/lib/GameEngineUtils.lib
+        ${CMAKE_SOURCE_DIR}/lib/GameEngineEvent.lib
+        ${CMAKE_SOURCE_DIR}/lib/GameEngineECS.lib
+        ${CMAKE_SOURCE_DIR}/lib/GameEngineScene.lib
     )
 ELSE()
     target_link_libraries(
         ${PROJECT_NAME}
-        ${CMAKE_SOURCE_DIR}/lib/libGameEngine.so
+        ${CMAKE_SOURCE_DIR}/lib/libGameEngineRendering.so
+        ${CMAKE_SOURCE_DIR}/lib/libGameEngineUtils.so
+        ${CMAKE_SOURCE_DIR}/lib/libGameEngineEvent.so
+        ${CMAKE_SOURCE_DIR}/lib/libGameEngineECS.so
+        ${CMAKE_SOURCE_DIR}/lib/libGameEngineScene.so
     )
 ENDIF()

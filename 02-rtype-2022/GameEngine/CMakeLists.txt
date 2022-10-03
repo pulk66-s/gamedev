@@ -42,18 +42,27 @@ ENDIF()
 
 include_directories("src/Classes")
 
-add_library(GameEngine SHARED
+add_library(GameEngineRendering SHARED
     src/Classes/Lib/SDL2/SDL2.cpp
     src/Classes/Lib/SDL2/Renderer.cpp
     src/Classes/Lib/SDL2/Window.cpp
-    src/Classes/Lib/SDL2/Event.cpp
     src/Classes/Lib/SDL2/Graphic/Image.cpp
     src/Classes/Lib/SDL2/Graphic/SpriteManager.cpp
     src/Classes/Lib/SDL2/Graphic/SpriteSheet.cpp
     src/Classes/Lib/SDL2/Graphic/Surface.cpp
     src/Classes/Lib/SDL2/Graphic/Text.cpp
     src/Classes/Lib/SDL2/Graphic/Texture.cpp
+)
+
+add_library(GameEngineEvent SHARED
+    src/Classes/Lib/SDL2/Event.cpp
+)
+
+add_library(GameEngineUtils SHARED
     src/Classes/Utils/JSON.cpp
+)
+
+add_library(GameEngineECS SHARED
     src/Classes/ECS/Entity.cpp
     src/Classes/ECS/EntityManager.cpp
     src/Classes/ECS/ComponentManager.cpp
@@ -65,6 +74,9 @@ add_library(GameEngine SHARED
     src/Classes/ECS/Components/Position.cpp
     src/Classes/ECS/Components/Movable.cpp
     src/Classes/ECS/Components/SpriteSheet.cpp
+)
+
+add_library(GameEngineScene SHARED
     src/Classes/Scene/AScene.cpp
     src/Classes/Scene/Factory.cpp
     src/Classes/Scene/Home.cpp
