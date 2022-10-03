@@ -9,7 +9,7 @@ namespace RT::Serv::Conn
 
     void UDPServ::async_accept()
     {
-        for (;;) {
+        while (1) {
             boost::asio::ip::udp::socket socket(this->io_context, boost::asio::ip::udp::endpoint{boost::asio::ip::udp::v4(), this->port});
             boost::asio::ip::udp::endpoint client;
             char recv_str[1024] = {};

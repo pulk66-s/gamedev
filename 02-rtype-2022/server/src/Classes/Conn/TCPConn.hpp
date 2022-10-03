@@ -10,18 +10,18 @@
 class RT::Serv::Conn::TCPConn : public std::enable_shared_from_this<TCPConn>
 {
     private:
-    boost::asio::ip::tcp::socket socket;
-    boost::asio::streambuf streambuf;
-    std::queue<std::string> outgoing;
+        boost::asio::ip::tcp::socket socket;
+        boost::asio::streambuf streambuf;
+        std::queue<std::string> outgoing;
 
     public:
-    TCPConn(boost::asio::ip::tcp::socket&& socket);
-    void start();
-    void asyncRead();
-    void asyncWrite();
-    void onWrite(boost::system::error_code error, std::size_t bytes_transferred);
-    void post(std::string message);
-    void onError();
+        TCPConn(boost::asio::ip::tcp::socket&& socket);
+        void start();
+        void asyncRead();
+        void asyncWrite();
+        void onWrite(boost::system::error_code error, std::size_t bytes_transferred);
+        void post(std::string message);
+        void onError();
 };
 
 #endif
