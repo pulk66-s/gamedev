@@ -7,12 +7,6 @@ set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} cmake)
 
 set(SRC
     src/main.cpp
-    src/Classes/Conn/AClient.cpp
-    src/Classes/Conn/Manager.cpp
-    src/Classes/Conn/TCP.cpp
-    src/Classes/Conn/UDP.cpp
-    src/Classes/Conn/Stack.cpp
-    src/Classes/Conn/Queue.cpp
 )
 
 FIND_PACKAGE(Boost 1.71.0 REQUIRED COMPONENTS system thread regex)
@@ -32,6 +26,7 @@ IF(WIN32)
         ${CMAKE_SOURCE_DIR}/lib/GameEngineEvent.lib
         ${CMAKE_SOURCE_DIR}/lib/GameEngineECS.lib
         ${CMAKE_SOURCE_DIR}/lib/GameEngineScene.lib
+        ${CMAKE_SOURCE_DIR}/lib/GameEngineNetwork.lib
     )
 ELSE()
     target_link_libraries(
@@ -41,5 +36,6 @@ ELSE()
         ${CMAKE_SOURCE_DIR}/lib/libGameEngineEvent.so
         ${CMAKE_SOURCE_DIR}/lib/libGameEngineECS.so
         ${CMAKE_SOURCE_DIR}/lib/libGameEngineScene.so
+        ${CMAKE_SOURCE_DIR}/lib/libGameEngineNetwork.so
     )
 ENDIF()

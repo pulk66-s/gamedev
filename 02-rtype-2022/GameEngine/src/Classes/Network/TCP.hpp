@@ -9,7 +9,6 @@
     #include <string>
     #include <queue>
     #include <memory>
-    #include <queue>
 
 class RT::GE::Network::TCP : public RT::GE::Network::AClient {
 

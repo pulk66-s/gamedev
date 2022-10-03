@@ -13,9 +13,7 @@ int main()
     {
         char buffer[65536];
         boost::asio::ip::udp::endpoint sender;
-        std::cout << "Waiting for data" << std::endl;
         std::size_t bytes_transferred = socket.receive_from(boost::asio::buffer(buffer), sender);
-        std::cout << "Received " << bytes_transferred << " bytes from " << sender << std::endl;
         socket.send_to(boost::asio::buffer("Hello World from udp server"), sender);
     }
 

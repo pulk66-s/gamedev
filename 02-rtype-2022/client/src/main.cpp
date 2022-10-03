@@ -13,8 +13,8 @@ int main(void)
     std::shared_ptr<RT::GE::Network::Stack> udpStack = manager.getUDPStack();
     RT::GE::Scene::Manager sceneManager(renderer);
 
-    manager.createUDP("127.0.0.1", 8999);
-    manager.get("udp", "127.0.0.1", 8999)->send("Hello World! from UDP");
+    manager.createUDP("127.0.0.1", 8902);
+    manager.get("udp", "127.0.0.1", 8902)->send("Hello World! from UDP");
     while (!event.isQuit()) {
         std::string message = udpStack->pop();
         if (message != "") {

@@ -2,16 +2,16 @@
     #define __RT_GE_NETWORK_NAMESPACE_HPP__
 
 namespace RT::GE::Network {
-    class TCPServer;
+    class TCPServ;
     class IStorage;
     class Stack;
     class Queue;
     class IClient;
     class AClient;
-    class TCPClient;
-    class UDPClient;
+    class TCP;
+    class UDP;
     class Manager;
-    class UDPServer;
+    class UDPServ;
     class TCPConn;
 };
 

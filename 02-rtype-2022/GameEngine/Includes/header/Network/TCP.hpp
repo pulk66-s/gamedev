@@ -3,12 +3,12 @@
 
     #include "NetworkNamespace.hpp"
     #include "Network/AClient.hpp"
+    #include "Network/IClient.hpp"
     #include <boost/asio.hpp>
     #include <boost/array.hpp>
     #include <string>
     #include <queue>
     #include <memory>
-    #include <queue>
 
 class RT::GE::Network::TCP : public RT::GE::Network::AClient {
 

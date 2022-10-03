@@ -2,6 +2,6 @@
     #define __RT_SERVER_MAIN_HPP__
 
     #include <iostream>
-    #include "Conn/UDPServ.hpp"
+    #include <GameEngineNetwork.hpp>
 
 #endif
