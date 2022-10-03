@@ -9,7 +9,6 @@ set(SRC
     src/main.cpp
     src/Classes/Conn/TCPConn.cpp
     src/Classes/Conn/TCPServ.cpp
-    src/Classes/Conn/UDPConn.cpp
     src/Classes/Conn/UDPServ.cpp
 )
 

@@ -9,15 +9,15 @@ int main(void)
     RT::GE::Lib::SDL2::Renderer renderer(window, -1, SDL_RENDERER_ACCELERATED);
     RT::GE::Lib::SDL2::Event event;
     RT::Client::Conn::Manager manager;
-    std::shared_ptr<RT::Client::Conn::Queue> queue = manager.getTCPQueue();
-    std::shared_ptr<RT::Client::Conn::Stack> stack = manager.getUDPStack();
+    std::shared_ptr<RT::Client::Conn::Queue> tcpQueue = manager.getTCPQueue();
+    std::shared_ptr<RT::Client::Conn::Stack> udpStack = manager.getUDPStack();
 
     manager.createUDP("127.0.0.1", 8999);
     manager.get("udp", "127.0.0.1", 8999)->send("Hello World! from UDP");
     while (!event.isQuit()) {
-        std::string message = queue->pop();
+        std::string message = udpStack->pop();
         if (message != "") {
-            std::cout << "TCP: " << message << std::endl;
+            std::cout << "UDP: " << message << std::endl;
         }
         event.poll();
         renderer.clear(0, 0, 0, 255);
