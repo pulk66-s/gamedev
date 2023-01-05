@@ -1,17 +1,18 @@
 mod data;
 mod modules;
+mod level;
 
 use crate::{
     data::car::Car,
-    modules::pos::Move
+    modules::pos::Move,
+    level::manager::{LevelManager, Level},
 };
 
 fn main() {
-    println!("Hello, world!");
-    let mut car = Car::new();
-    println!("Entity: {}", car);
-    car.mv(1, 1);
-    println!("Entity: {}", car);
-    car.mv(1, 1);
-    println!("Entity: {}", car);
+    let mut levelManager = LevelManager::new();
+    let level1 = Level::new("test");
+    levelManager.add_level(level1);
+    let level2 = Level::new("test2");
+    levelManager.add_level(level2);
+    println!("{}", levelManager);
 }
