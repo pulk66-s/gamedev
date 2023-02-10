@@ -1,6 +1,6 @@
 # INTRODUCTION <a name="Introduction"></a>
 
-Tu as déja rêvé de faire ton propre jeu vidéo ? Et bien ce tuto est pour toi. Aujourd'hui on vas apprendre à faire un jeu vidéo en 2D avec la librairie pico-8.
+Tu as déja rêvé de faire ton propre jeu vidéo ? Et bien ce tuto est pour toi. Aujourd'hui on va apprendre à faire un jeu vidéo en 2D avec la librairie pico-8.
 
 ## C'est quoi pico 8 ?
 
@@ -53,4 +53,37 @@ Une image du jeu:
 <img src="assets/exemple_plateformer.png" />
 
 Actuellement vous pouvez vous déplacer avec les flèches du clavier. Vous pouvez aussi appuyer sur la touche `x` pour sauter.
+
+Pour quitter le jeu, il vous suffit d'appuyer sur la touche `ECHAP`.
+
+# EDITION DE NOTRE PREMIER JEU
+
+Pour pouvoir modifier le jeu, il faut que nous l'ouvrions dans un éditeur de code. Il en existe des tonnes et libre à vous de choisir celui que vous voulez. Personnellement, j'utilise [Visual Studio Code](https://code.visualstudio.com/).
+Mais si vous voulez rester dans le thème de pico 8, vous pouvez utiliser l'éditeur de code de pico 8. Pour cela, il faut appuyer sur la touche `ESC` pour ouvrir le menu de pico 8. Vous êtes maintenant dans l'IDE de pico 8.
+<img src="assets/IDE.png" />
+
+## PRESENTATION DE L'IDE
+
+L'IDE de pico 8 est composé de plusieurs parties. Il peux faire peur au début mais il est très simple d'utilisation.
+
+### 1. La partie gauche
+
+En haut à gauche vous avez plusieurs numéros (sur la capture d'écran, ils vont de 0 à 3). Ces numéros correspondent aux fichiers que pico8 à ouvert. Vous pouvez voir que le chaque fichier commence par:
+```lua
+-- NOM DU FICHIER
+```
+
+### 2. La partie centrale
+
+La partie centrale est la partie ou vous allez écrire votre code. Vous pouvez voir que le code est coloré. Cela permet de mieux voir les différentes parties du code.
+
+### 3. La partie droite
+
+En haut à droite est la partie ou vous allez ouvrir les différents menus de pico 8. Vous pouvez voir que le menu est composé de plusieurs parties. Voici les différentes parties du menu de gauche à droite:
+
+- IDE: C'est le menu ou vous êtes actuellement. Il permet de modifier le code du jeu.
+- Sprites: C'est le menu ou vous pouvez modifier les sprites du jeu.
+- Map: C'est le menu ou vous pouvez modifier la map du jeu.
+- SFX: C'est le menu ou vous pouvez modifier les effets sonores du jeu.
+- Music: C'est le menu ou vous pouvez modifier les différentes musiques du jeu.
 
