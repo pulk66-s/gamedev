@@ -5,6 +5,7 @@ namespace FM::SDL2 {
     class Window;
     class Renderer;
     class Event;
+    class SDL2;
 };
 
 #endif

@@ -4,11 +4,14 @@ SRC			= src/main.cpp \
 			src/Lib/SDL2/Window.cpp \
 			src/Lib/SDL2/Event.cpp \
 			src/Lib/SDL2/Renderer.cpp \
-			src/Lib/SDL2/SDL2.cpp
+			src/Lib/SDL2/SDL2.cpp \
+			src/Screen/Screen.cpp \
+			src/Screen/MainScreen.cpp \
+			src/Game/Game.cpp \
 
 OBJ			= $(SRC:.cpp=.o)
 INCLUDES	= -I src/Lib -I src/
-DEBUG		= -Wall -Wextra -Werror -g3
+DEBUG		= -W -Wall -Wextra -g3
 CPPFLAGS	= $(DEBUG) $(INCLUDES) -I/usr/include/SDL2 -D_REENTRANT -lSDL2
 NAME		= farmerama_retro
 
