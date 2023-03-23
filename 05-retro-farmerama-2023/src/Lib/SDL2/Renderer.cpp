@@ -35,4 +35,9 @@ namespace FM::SDL2 {
     {
         SDL_RenderPresent(this->renderer);
     }
+
+    SDL_Renderer *Renderer::get()
+    {
+        return this->renderer;
+    }
 }

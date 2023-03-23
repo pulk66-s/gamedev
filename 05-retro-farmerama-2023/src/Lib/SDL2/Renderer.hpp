@@ -14,6 +14,7 @@ namespace FM::SDL2 {
 
             void clear(struct RGBA color = {0, 0, 0, 255});
             void render();
+            SDL_Renderer *get();
 
         private:
             SDL_Renderer *renderer;

@@ -9,5 +9,8 @@ namespace FM::Screen {
     void Screen::draw()
     {
         std::cout << "Screen::draw()" << std::endl;
+        for (std::shared_ptr<FM::SDL2::Drawable> drawable : this->drawables) {
+            drawable->draw();
+        }
     }
 };

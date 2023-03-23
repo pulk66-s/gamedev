@@ -5,6 +5,8 @@
 
     #include "ScreenNamespace.hpp"
     #include "Screen/Screen.hpp"
+    #include "Game/Building/Farm.hpp"
+    #include "SDL2/Graphic/Rect.hpp"
 
 namespace FM::Screen {
     class MainScreen : public Screen {

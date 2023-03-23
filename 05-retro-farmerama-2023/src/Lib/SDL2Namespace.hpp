@@ -6,6 +6,9 @@ namespace FM::SDL2 {
     class Renderer;
     class Event;
     class SDL2;
+    class Drawable;
+    class Rect;
+    class Sprite;
 };
 
 #endif
