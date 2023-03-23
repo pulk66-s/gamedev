@@ -1,0 +1,27 @@
+CC			= g++
+
+SRC			= src/main.cpp \
+			src/Lib/SDL2/Window.cpp \
+			src/Lib/SDL2/Event.cpp \
+			src/Lib/SDL2/Renderer.cpp \
+			src/Lib/SDL2/SDL2.cpp
+
+OBJ			= $(SRC:.cpp=.o)
+INCLUDES	= -I src/Lib -I src/
+DEBUG		= -Wall -Wextra -Werror -g3
+CPPFLAGS	= $(DEBUG) $(INCLUDES) -I/usr/include/SDL2 -D_REENTRANT -lSDL2
+NAME		= farmerama_retro
+
+all: $(NAME)
+
+$(NAME): $(OBJ)
+	$(CC) $(OBJ) -o $(NAME) $(CPPFLAGS)
+
+clean:
+	$(RM) $(OBJ)
+
+fclean: clean
+	$(RM) $(NAME)
+
+re: fclean all
+
