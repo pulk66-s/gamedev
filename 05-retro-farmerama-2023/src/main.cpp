@@ -10,12 +10,13 @@
 int main()
 {
     FM::SDL2::SDL2 sdl2;
-    FM::SDL2::Window window;
-    std::shared_ptr<FM::SDL2::Renderer> renderer = std::make_shared<FM::SDL2::Renderer>(window);
+    std::shared_ptr<FM::SDL2::Window> window = std::make_shared<FM::SDL2::Window>();
+    std::shared_ptr<FM::SDL2::Renderer> renderer = std::make_shared<FM::SDL2::Renderer>(*window);
     std::shared_ptr<FM::SDL2::Event> event = std::make_shared<FM::SDL2::Event>();
     struct SDL2_core core = {
         .renderer = renderer,
-        .event = event
+        .event = event,
+        .window = window
     };
     FM::Game::Game game(core);
 

@@ -4,6 +4,7 @@
 namespace FM::Screen {
     class Screen;
     class MainScreen;
+    class MarketScreen;
 };
 
 #endif

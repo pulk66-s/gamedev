@@ -2,12 +2,14 @@
     #define __FM_SCREEN_MAINSCREEN_HPP__
 
     #include <iostream>
+    #include <memory>
 
     #include "ScreenNamespace.hpp"
     #include "Screen/Screen.hpp"
     #include "Game/Building/Farm.hpp"
     #include "SDL2/Graphic/Rect.hpp"
     #include "UI/Button/RectBtn.hpp"
+    #include "types.hpp"
 
 namespace FM::Screen {
     class MainScreen : public Screen {

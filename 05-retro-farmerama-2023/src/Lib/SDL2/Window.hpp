@@ -15,7 +15,9 @@ namespace FM::SDL2 {
         public:
             Window(std::string name = "Window", struct rect<int> rect = {0, 0, 1200, 900});
             ~Window();
+
             SDL_Window *get();
+            struct dim2<int> dim();
     };
 };
 

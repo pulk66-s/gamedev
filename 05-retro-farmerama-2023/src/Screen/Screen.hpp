@@ -14,15 +14,22 @@
 namespace FM::Screen {
     class Screen {
         protected:
+            std::string _wantedScreen = "";
             struct SDL2_core core;
-            std::vector<std::shared_ptr<FM::SDL2::Drawable>> drawables;
+            std::vector<std::shared_ptr<SDL2::Drawable>> drawables;
             std::shared_ptr<struct context> context = nullptr;
+            std::shared_ptr<SDL2::Drawable> drawableBg = nullptr;
 
         public:
             Screen(struct SDL2_core core, std::shared_ptr<struct context> context);
 
             void draw();
             virtual void update() = 0;
+
+            std::string wantedScreen();
+            void wantedString(std::string screenName);
+            void background(std::shared_ptr<SDL2::Drawable> drawable);
+            std::shared_ptr<SDL2::Drawable> background();
     };
 };
 

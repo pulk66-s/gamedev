@@ -5,6 +5,7 @@ namespace FM::UI {
     namespace Button {
         class Button;
         class RectBtn;
+        class TextBtn;
     };
 }
 

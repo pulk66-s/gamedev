@@ -5,7 +5,8 @@ namespace FM::Game {
     {
         this->core = core;
         this->context = std::make_shared<struct context>();
-        this->screen = std::make_shared<FM::Screen::MainScreen>(this->core, this->context);
+        this->setupScreens();
+        this->screen = this->screens[this->currentScreen];
     }
 
     Game::~Game()
@@ -18,6 +19,12 @@ namespace FM::Game {
             this->screen->draw();
     }
 
+    void Game::setupScreens()
+    {
+        this->screens["main"] = std::make_shared<FM::Screen::MainScreen>(this->core, this->context);
+        this->screens["market"] = std::make_shared<FM::Screen::MarketScreen>(this->core, this->context);
+    }
+
     void Game::update(std::shared_ptr<FM::SDL2::Event> evt)
     {
         if (this->core.renderer)
@@ -25,6 +32,16 @@ namespace FM::Game {
         this->draw();
         if (this->core.renderer)
             this->core.renderer->render();
+        this->screen->update();
+        this->checkChangeScreen();
+    }
+
+    void Game::checkChangeScreen()
+    {
+        std::string wantedScreen = this->screen->wantedScreen();
+
+        if (wantedScreen != "")
+            this->screen = this->screens[wantedScreen];
     }
 
     bool Game::running()

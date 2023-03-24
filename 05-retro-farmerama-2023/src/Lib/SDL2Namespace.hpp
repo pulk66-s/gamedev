@@ -9,6 +9,8 @@ namespace FM::SDL2 {
     class Drawable;
     class Rect;
     class Sprite;
+    class Text;
+    
 };
 
 #endif

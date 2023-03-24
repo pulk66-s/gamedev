@@ -24,4 +24,11 @@ namespace FM::SDL2 {
     {
         return this->window;
     }
+
+    struct dim2<int> Window::dim()
+    {
+        int w, h;
+        SDL_GetWindowSize(this->window, &w, &h);
+        return {w, h};
+    }
 }

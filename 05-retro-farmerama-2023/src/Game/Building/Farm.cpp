@@ -2,7 +2,7 @@
 
 namespace FM::Game::Build {
     Farm::Farm(std::shared_ptr<FM::SDL2::Renderer> renderer)
-    : Building(renderer), drawRect(renderer,
+    : Building(renderer, "farm"), drawRect(renderer,
         {
             .pos = {0, 0},
             .dim = {100, 100}
