@@ -12,8 +12,11 @@ SRC			= src/main.cpp \
 			src/Screen/Screen.cpp \
 			src/Screen/MainScreen.cpp \
 			src/Game/Game.cpp \
+			src/Game/Context/Buildings.cpp \
 			src/Game/Building/Building.cpp \
 			src/Game/Building/Farm.cpp \
+			src/UI/Button/Button.cpp \
+			src/UI/Button/RectBtn.cpp
 
 OBJ			= $(SRC:.cpp=.o)
 INCLUDES	= -I src/Lib -I src/

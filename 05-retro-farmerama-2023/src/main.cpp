@@ -3,6 +3,7 @@
 #include "SDL2/Event.hpp"
 #include "SDL2/Renderer.hpp"
 #include "SDL2/SDL2.hpp"
+#include "Game/Context/Context.hpp"
 #include "Game/Game.hpp"
 #include <SDL2/SDL.h>
 
@@ -12,7 +13,11 @@ int main()
     FM::SDL2::Window window;
     std::shared_ptr<FM::SDL2::Renderer> renderer = std::make_shared<FM::SDL2::Renderer>(window);
     std::shared_ptr<FM::SDL2::Event> event = std::make_shared<FM::SDL2::Event>();
-    FM::Game::Game game(renderer);
+    struct SDL2_core core = {
+        .renderer = renderer,
+        .event = event
+    };
+    FM::Game::Game game(core);
 
     while (game.running()) {
         event->poll();

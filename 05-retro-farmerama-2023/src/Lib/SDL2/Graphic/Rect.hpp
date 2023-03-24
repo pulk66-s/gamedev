@@ -17,11 +17,14 @@ namespace FM::SDL2 {
 
         public:
             Rect(std::shared_ptr<FM::SDL2::Renderer> renderer, struct rect<int> dimensions, struct RGBA rcolor = {255, 255, 255, 255});
+            Rect(Rect const &other);
             ~Rect();
 
             void draw();
 
             void dim(struct rect<int> dimensions);
+            void pos(struct rect<int> pos);
+            struct rect<int> pos();
             struct rect<int> dim();
             void color(struct RGBA color);
             struct RGBA color();

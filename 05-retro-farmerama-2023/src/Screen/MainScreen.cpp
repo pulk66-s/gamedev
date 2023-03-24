@@ -1,11 +1,32 @@
 #include "MainScreen.hpp"
 
 namespace FM::Screen {
-    MainScreen::MainScreen(std::shared_ptr<FM::SDL2::Renderer> renderer)
-    : Screen(renderer)
+    MainScreen::MainScreen(struct SDL2_core core, std::shared_ptr<struct context> context)
+    : Screen(core, context)
     {
-        std::shared_ptr<FM::Game::Build::Farm> farm = std::make_shared<FM::Game::Build::Farm>(this->renderer);
+        std::shared_ptr<FM::Game::Build::Farm> farm = std::make_shared<FM::Game::Build::Farm>(this->core.renderer);
         this->drawables.push_back(farm);
+        this->setupButtons();
+    }
+
+    void MainScreen::setupButtons()
+    {
+        SDL2::Rect r(
+            this->core.renderer,
+            (struct rect<int>) {
+                .pos = {0, 400},
+                .dim = {100, 100}
+            },
+            {.r = 255, .g = 0, .b = 0, .a = 255}
+        );
+        this->btn = std::make_shared<UI::Button::RectBtn>(this->core, r);
+        this->drawables.push_back(this->btn);
+    }
+
+    void MainScreen::update()
+    {
+        if (this->btn->click()) {
+            std::cout << "CLICK" << std::endl;
+        }
     }
 };
-

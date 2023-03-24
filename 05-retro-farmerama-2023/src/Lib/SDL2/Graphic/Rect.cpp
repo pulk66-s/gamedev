@@ -9,6 +9,13 @@ namespace FM::SDL2 {
         this->color(rcolor);
     }
 
+    Rect::Rect(Rect const &other)
+    : Drawable(other.renderer)
+    {
+        this->dim(other.dimensions);
+        this->color(other.rcolor);
+    }
+
     Rect::~Rect()
     {
     }

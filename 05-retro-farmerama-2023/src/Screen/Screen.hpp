@@ -9,17 +9,20 @@
     #include "ScreenNamespace.hpp"
     #include "SDL2/Renderer.hpp"
     #include "SDL2/Graphic/Drawable.hpp"
+    #include "Game/Context/Context.hpp"
 
 namespace FM::Screen {
     class Screen {
         protected:
-            std::shared_ptr<FM::SDL2::Renderer> renderer = nullptr;
+            struct SDL2_core core;
             std::vector<std::shared_ptr<FM::SDL2::Drawable>> drawables;
+            std::shared_ptr<struct context> context = nullptr;
 
         public:
-            Screen(std::shared_ptr<FM::SDL2::Renderer> renderer);
+            Screen(struct SDL2_core core, std::shared_ptr<struct context> context);
 
             void draw();
+            virtual void update() = 0;
     };
 };
 

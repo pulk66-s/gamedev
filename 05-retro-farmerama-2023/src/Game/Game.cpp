@@ -1,10 +1,11 @@
 #include "Game.hpp"
 
 namespace FM::Game {
-    Game::Game(std::shared_ptr<FM::SDL2::Renderer> renderer)
+    Game::Game(struct SDL2_core core)
     {
-        this->renderer = renderer;
-        this->screen = std::make_shared<FM::Screen::MainScreen>(this->renderer);
+        this->core = core;
+        this->context = std::make_shared<struct context>();
+        this->screen = std::make_shared<FM::Screen::MainScreen>(this->core, this->context);
     }
 
     Game::~Game()
@@ -19,11 +20,11 @@ namespace FM::Game {
 
     void Game::update(std::shared_ptr<FM::SDL2::Event> evt)
     {
-        if (this->renderer)
-            this->renderer->clear();
+        if (this->core.renderer)
+            this->core.renderer->clear();
         this->draw();
-        if (this->renderer)
-            this->renderer->render();
+        if (this->core.renderer)
+            this->core.renderer->render();
     }
 
     bool Game::running()

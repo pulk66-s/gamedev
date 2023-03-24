@@ -7,11 +7,18 @@
     #include "Screen/Screen.hpp"
     #include "Game/Building/Farm.hpp"
     #include "SDL2/Graphic/Rect.hpp"
+    #include "UI/Button/RectBtn.hpp"
 
 namespace FM::Screen {
     class MainScreen : public Screen {
+        private:
+            std::shared_ptr<UI::Button::RectBtn> btn = nullptr;
+
+            void setupButtons();
+            void update();
+
         public:
-            MainScreen(std::shared_ptr<FM::SDL2::Renderer> renderer);
+            MainScreen(struct SDL2_core core, std::shared_ptr<struct context> context);
     };
 };
 

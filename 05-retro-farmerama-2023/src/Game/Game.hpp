@@ -6,16 +6,18 @@
     #include "SDL2/Event.hpp"
     #include "Screen/Screen.hpp"
     #include "Screen/MainScreen.hpp"
+    #include "Game/Context/Context.hpp"
 
 namespace FM::Game {
     class Game {
         private:
-            std::shared_ptr<FM::SDL2::Renderer> renderer = nullptr;
+            struct SDL2_core core;
             std::shared_ptr<FM::Screen::Screen> screen = nullptr;
             bool run = true;
+            std::shared_ptr<struct context> context = nullptr;
 
         public:
-            Game(std::shared_ptr<FM::SDL2::Renderer> renderer);
+            Game(struct SDL2_core core);
             ~Game();
 
             void update(std::shared_ptr<FM::SDL2::Event> evt);

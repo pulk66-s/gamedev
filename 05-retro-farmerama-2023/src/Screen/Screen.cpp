@@ -1,9 +1,10 @@
 #include "Screen.hpp"
 
 namespace FM::Screen {
-    Screen::Screen(std::shared_ptr<FM::SDL2::Renderer> renderer)
+    Screen::Screen(struct SDL2_core core, std::shared_ptr<struct context> context)
     {
-        this->renderer = renderer;
+        this->core = core;
+        this->context = context;
     }
 
     void Screen::draw()
