@@ -22,6 +22,8 @@ protected:
     int destiny = 3;
 
 public:
+    std::string getClassName() { return this->className; };
+
     void setMaxHp(int nb) { this->maxHp = nb; };
     int getMaxHp() const { return this->maxHp; };
     void addMaxHp(int nb) { this->maxHp += nb; };

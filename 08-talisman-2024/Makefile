@@ -6,7 +6,6 @@ SRC		= src/main.cpp	 				\
 		src/Board/ClassicBoard.cpp		\
 		src/Player/Player.cpp			\
 		src/Card/Card.cpp				\
-		src/Player/Class/Class.cpp		\
 		src/Player/Class/Dwarf.cpp		\
 		src/Player/Class/Assassin.cpp	\
 

@@ -83,3 +83,32 @@ std::shared_ptr<Case> Case::getNext(Direction dir)
 {
     return this->nexts[dir];
 }
+
+std::shared_ptr<Case> Case::internalFind(std::string name, Direction from)
+{
+    for (const std::pair<Direction, std::shared_ptr<Case>> p : this->nexts) {
+        Direction dir = p.first;
+        std::shared_ptr<Case> target = p.second;
+
+        if (dir != opposite(from)) {
+            std::shared_ptr<Case> res = target->internalFind(name, dir);
+
+            if (res)
+                return res;
+        }
+    }
+    return nullptr;
+}
+
+std::shared_ptr<Case> Case::findCase(std::string name)
+{
+    for (const std::pair<Direction, std::shared_ptr<Case>> p : this->nexts) {
+        Direction dir = p.first;
+        std::shared_ptr<Case> target = p.second;
+        std::shared_ptr<Case> res = target->internalFind(name, dir);
+
+        if (res)
+            return res;
+    }
+    return nullptr;
+}

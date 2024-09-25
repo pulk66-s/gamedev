@@ -22,8 +22,9 @@ int main(void)
     Board board(getCases(), getPlayers());
     std::shared_ptr<Player> player = board.getPlayer(1);
 
+    board.init();
     if (!player)
         std::cout << "no player" << std::endl;
-
+    std::cout << "end" << std::endl;
     return 0;
 }

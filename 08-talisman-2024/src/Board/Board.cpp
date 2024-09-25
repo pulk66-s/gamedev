@@ -19,7 +19,11 @@ std::vector<std::shared_ptr<Case>> Board::getNextCases(int nbSteps)
 
 void Board::init()
 {
-    
+    for (std::shared_ptr<Player> p : this->players) {
+        std::shared_ptr<Case> c = this->allCases->findCase(p->getCurrClass()->getClassName());
+
+        p->setCase(c);
+    }
 }
 
 std::shared_ptr<Player> Board::getPlayer(size_t nb)
