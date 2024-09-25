@@ -1,0 +1,59 @@
+#include "Case.hpp"
+
+Case::Case(std::string name, std::unordered_map<Direction, std::shared_ptr<Case>> nexts)
+{
+    this->name = name;
+    this->nexts = nexts;
+}
+
+Case::Case(Case &c)
+{
+    this->name = c.name;
+    this->nexts = c.nexts;
+}
+
+std::string Case::getName() const
+{
+    return this->name;
+}
+
+void Case::setNext(Direction dir, std::shared_ptr<Case> c)
+{
+    this->nexts[dir] = c;
+}
+
+void Case::setNext(Direction dir, Case c)
+{
+    this->nexts[dir] = std::make_shared<Case>(c);
+}
+
+std::unordered_map<Direction, std::shared_ptr<Case>> &Case::getNexts()
+{
+    return this->nexts;
+}
+
+std::ostream& operator<<(std::ostream& os, const Case &c)
+{
+    os << "name: " << c.getName();
+    return os;
+}
+
+std::vector<std::shared_ptr<Case>> Case::getNextCases(int nbSteps)
+{
+    std::vector<std::shared_ptr<Case>> cases = {};
+
+    if (nbSteps <= 0)
+        return cases;
+    for (const std::pair<Direction, std::shared_ptr<Case>> p : this->nexts) {
+        std::shared_ptr<Case> c = p.second;
+
+        if (nbSteps == 1) {
+            cases.push_back(c);
+        } else {
+            std::vector<std::shared_ptr<Case>> nextCases = c->getNextCases(nbSteps - 1);
+
+            cases.insert(cases.end(), nextCases.begin(), nextCases.end());
+        }
+    }
+    return cases;
+}
