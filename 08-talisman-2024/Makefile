@@ -1,8 +1,9 @@
 CC		= g++
-SRC		= src/main.cpp	 	\
-		src/Board/Case.cpp	\
-		src/Board/Board.cpp	\
-		src/Player/Player.cpp
+SRC		= src/main.cpp	 		\
+		src/Board/Case.cpp		\
+		src/Board/Board.cpp		\
+		src/Player/Player.cpp	\
+		src/Card/Card.cpp
 CFLAGS	= -W -Wall -Wextra -I./src
 OBJ		= $(SRC:.cpp=.o)
 NAME	= talisman

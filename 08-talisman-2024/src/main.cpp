@@ -15,7 +15,7 @@ int main(void)
     Board board(start, players);
     std::vector<std::shared_ptr<Case>> cases = board.getNextCases(1);
 
-    std::cout << player << std::endl;
+    std::cout << *player << std::endl;
     for (std::shared_ptr<Case> c : cases) {
         std::cout << "== " << *c << std::endl;
     }
