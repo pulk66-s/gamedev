@@ -6,3 +6,5 @@ enum Direction {
     EAST,
     WEST
 };
+
+enum Direction opposite(enum Direction dir);

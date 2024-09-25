@@ -1,9 +1,9 @@
 #include "Player.hpp"
 
-Player::Player(std::string name, std::shared_ptr<Case> startingCase)
+Player::Player(std::string name, std::shared_ptr<Class> pclass)
 {
     this->name = name;
-    this->currCase = startingCase;
+    this->pclass = pclass;
 }
 
 std::shared_ptr<Case> Player::getCurrCase() const
@@ -18,7 +18,9 @@ std::string Player::getName() const
 
 std::ostream& operator<<(std::ostream& os, const Player& p)
 {
-    os << "name: " << p.getName() << " case: {" << *p.getCurrCase() << "}";
+    os << "name: " << p.getName();
+    if (p.getCurrCase())
+        os << " case: {" << *p.getCurrCase() << "}";
     return os;
 }
 

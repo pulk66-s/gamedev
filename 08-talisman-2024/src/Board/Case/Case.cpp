@@ -1,5 +1,11 @@
 #include "Case.hpp"
 
+Case::Case()
+{
+    this->name = "no name";
+    this->nexts = {};
+}
+
 Case::Case(std::string name, std::unordered_map<Direction, std::shared_ptr<Case>> nexts)
 {
     this->name = name;
@@ -56,4 +62,24 @@ std::vector<std::shared_ptr<Case>> Case::getNextCases(int nbSteps)
         }
     }
     return cases;
+}
+
+void Case::connect(Direction dir, Case c)
+{
+    this->setNext(dir, c);
+
+    std::shared_ptr<Case> target = this->getNext(dir);
+
+    target->setNext(opposite(dir), *this);
+}
+
+void Case::connect(Direction dir, std::shared_ptr<Case> c)
+{
+    this->setNext(dir, c);
+    c->setNext(opposite(dir), *this);
+}
+
+std::shared_ptr<Case> Case::getNext(Direction dir)
+{
+    return this->nexts[dir];
 }

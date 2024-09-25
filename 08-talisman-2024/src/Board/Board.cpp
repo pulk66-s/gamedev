@@ -6,12 +6,25 @@ Board::Board(Case &cases, std::vector<std::shared_ptr<Player>> players)
     this->allCases = std::make_shared<Case>(cases);
 }
 
-Board::Board(std::shared_ptr<Case> cases)
+Board::Board(std::shared_ptr<Case> cases, std::vector<std::shared_ptr<Player>> players)
 {
     this->allCases = cases;
+    this->players = players;
 }
 
 std::vector<std::shared_ptr<Case>> Board::getNextCases(int nbSteps)
 {
     return this->allCases->getNextCases(nbSteps);
+}
+
+void Board::init()
+{
+    
+}
+
+std::shared_ptr<Player> Board::getPlayer(size_t nb)
+{
+    if (nb - 1 > this->players.size())
+        return nullptr;
+    return this->players[nb - 1];
 }

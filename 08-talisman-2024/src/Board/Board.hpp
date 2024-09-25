@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Case.hpp"
+#include "Case/Case.hpp"
 #include "Player/Player.hpp"
 #include <memory>
 #include <vector>
@@ -12,6 +12,10 @@ private:
 
 public:
     Board(Case &cases, std::vector<std::shared_ptr<Player>> players = {});
-    Board(std::shared_ptr<Case> cases);
+    Board(std::shared_ptr<Case> cases, std::vector<std::shared_ptr<Player>> players = {});
     std::vector<std::shared_ptr<Case>> getNextCases(int nbSteps);
+    std::shared_ptr<Player> getPlayer(size_t nb);
+    void init();
 };
+
+std::shared_ptr<Case> getClassicBoard();

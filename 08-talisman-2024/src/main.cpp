@@ -1,23 +1,29 @@
 #include "Board/Board.hpp"
 #include "Player/Player.hpp"
+#include "Player/Class/Assassin.hpp"
+#include <iostream>
+
+static std::shared_ptr<Case> getCases()
+{
+    return getClassicBoard();
+}
+
+static std::vector<std::shared_ptr<Player>> getPlayers()
+{
+    std::vector<std::shared_ptr<Player>> players = {};
+    std::shared_ptr<Player> player = std::make_shared<Player>("player1", std::make_shared<Assassin>());
+
+    players.push_back(player);
+    return players;
+}
 
 int main(void)
 {
-    Case start("starting");
-    Case second("second");
-    std::shared_ptr<Player> player = std::make_shared<Player>("player1", std::make_shared<Case>(start));
-    std::vector<std::shared_ptr<Player>> players = {};
+    Board board(getCases(), getPlayers());
+    std::shared_ptr<Player> player = board.getPlayer(1);
 
-    players.push_back(player);
-    start.setNext(EAST, second);
-    second.setNext(WEST, start);
+    if (!player)
+        std::cout << "no player" << std::endl;
 
-    Board board(start, players);
-    std::vector<std::shared_ptr<Case>> cases = board.getNextCases(1);
-
-    std::cout << *player << std::endl;
-    for (std::shared_ptr<Case> c : cases) {
-        std::cout << "== " << *c << std::endl;
-    }
     return 0;
 }
