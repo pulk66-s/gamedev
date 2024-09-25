@@ -1,7 +1,8 @@
 #include "Board.hpp"
 
-Board::Board(Case &cases)
+Board::Board(Case &cases, std::vector<std::shared_ptr<Player>> players)
 {
+    this->players = players;
     this->allCases = std::make_shared<Case>(cases);
 }
 

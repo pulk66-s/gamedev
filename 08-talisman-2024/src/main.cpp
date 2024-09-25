@@ -5,12 +5,14 @@ int main(void)
 {
     Case start("starting");
     Case second("second");
-    Player player("player1", std::make_shared<Case>(start));
+    std::shared_ptr<Player> player = std::make_shared<Player>("player1", std::make_shared<Case>(start));
+    std::vector<std::shared_ptr<Player>> players = {};
 
+    players.push_back(player);
     start.setNext(EAST, second);
     second.setNext(WEST, start);
 
-    Board board(start);
+    Board board(start, players);
     std::vector<std::shared_ptr<Case>> cases = board.getNextCases(1);
 
     std::cout << player << std::endl;
