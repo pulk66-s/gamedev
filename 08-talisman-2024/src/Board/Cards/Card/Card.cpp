@@ -1,7 +1,6 @@
 #include "Card.hpp"
 
-Card::Card(std::string name, int priority)
+Card::Card(std::string name)
 {
     this->name = name;
-    this->priority = priority;
 }

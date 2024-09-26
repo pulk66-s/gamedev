@@ -4,5 +4,5 @@
 
 class Market : public Card {
 public:
-    Market(std::string name, int priority);
+    Market(std::string name);
 };

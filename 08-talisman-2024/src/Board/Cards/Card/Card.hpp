@@ -3,10 +3,9 @@
 #include <string>
 
 class Card {
-private:
+protected:
     std::string name;
-    int priority;
 
 public:
-    Card(std::string name, int priority);
+    Card(std::string name);
 };

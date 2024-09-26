@@ -11,6 +11,7 @@ SRC		= src/main.cpp	 									\
 		src/Board/Cards/Markets.cpp							\
 		src/Board/Cards/Card/Card.cpp						\
 		src/Board/Cards/Card/Adventure.cpp					\
+		src/Board/Cards/Card/Adventure/Mob.cpp				\
 		src/Board/Cards/Card/Spell.cpp						\
 		src/Board/Cards/Card/Market.cpp						\
 		src/Player/Player.cpp								\
