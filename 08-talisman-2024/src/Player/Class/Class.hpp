@@ -23,6 +23,7 @@ protected:
 
 public:
     std::string getClassName() { return this->className; };
+    std::string getStartingCaseName() { return this->startingCaseName; };
 
     void setMaxHp(int nb) { this->maxHp = nb; };
     int getMaxHp() const { return this->maxHp; };

@@ -90,6 +90,8 @@ std::shared_ptr<Case> Case::internalFind(std::string name, Direction from)
         Direction dir = p.first;
         std::shared_ptr<Case> target = p.second;
 
+        if (target->name == name)
+            return target;
         if (dir != opposite(from)) {
             std::shared_ptr<Case> res = target->internalFind(name, dir);
 
