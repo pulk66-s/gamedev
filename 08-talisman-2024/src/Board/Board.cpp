@@ -1,15 +1,31 @@
 #include "Board.hpp"
 
-Board::Board(Case &cases, std::vector<std::shared_ptr<Player>> players)
-{
+Board::Board(
+    Case &cases, 
+    std::vector<std::shared_ptr<Player>> players,
+    Adventures &adventureCards,
+    Spells &spellCards,
+    Markets &marketCards
+) {
     this->players = players;
     this->allCases = std::make_shared<Case>(cases);
+    this->adventureCards = adventureCards;
+    this->spellCards = spellCards;
+    this->marketCards = marketCards;
 }
 
-Board::Board(std::shared_ptr<Case> cases, std::vector<std::shared_ptr<Player>> players)
-{
-    this->allCases = cases;
+Board::Board(
+    std::shared_ptr<Case> cases,
+    std::vector<std::shared_ptr<Player>> players,
+    Adventures &adventureCards,
+    Spells &spellCards,
+    Markets &marketCards
+) {
     this->players = players;
+    this->allCases = cases;
+    this->adventureCards = adventureCards;
+    this->spellCards = spellCards;
+    this->marketCards = marketCards;
 }
 
 std::vector<std::shared_ptr<Case>> Board::getNextCases(int nbSteps)

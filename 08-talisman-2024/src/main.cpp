@@ -1,6 +1,9 @@
 #include "Board/Board.hpp"
 #include "Player/Player.hpp"
 #include "Player/Class/Assassin.hpp"
+#include "Board/Cards/Adventures/DefaultAdventures.hpp"
+#include "Board/Cards/Spells/DefaultSpells.hpp"
+#include "Board/Cards/Markets/DefaultMarkets.hpp"
 #include <iostream>
 
 static std::shared_ptr<Case> getCases()
@@ -19,7 +22,10 @@ static std::vector<std::shared_ptr<Player>> getPlayers()
 
 int main(void)
 {
-    Board board(getCases(), getPlayers());
+    DefaultAdventures adventureCards;
+    DefaultSpells spellCards;
+    DefaultMarkets marketCards;
+    Board board(getCases(), getPlayers(), adventureCards, spellCards, marketCards);
     std::shared_ptr<Player> player = board.getPlayer(1);
 
     board.init();
