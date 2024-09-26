@@ -1,6 +1,6 @@
 #pragma once
 
-#include <queue>
+#include <deque>
 #include <memory>
 #include "Card/Market.hpp"
 #include "Card/Adventure.hpp"
@@ -9,9 +9,9 @@
 
 class Cards {
 protected:
-    std::queue<std::shared_ptr<Card>> cards;
+    std::deque<std::shared_ptr<Card>> cards;
 
 public:
     Cards();
+    void shuffle();
 };
-

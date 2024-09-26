@@ -35,6 +35,9 @@ std::vector<std::shared_ptr<Case>> Board::getNextCases(int nbSteps)
 
 void Board::init()
 {
+    this->adventureCards.shuffle();
+    this->spellCards.shuffle();
+    this->marketCards.shuffle();
     for (std::shared_ptr<Player> p : this->players) {
         std::shared_ptr<Case> c = this->allCases->findCase(p->getCurrClass()->getStartingCaseName());
 
