@@ -28,9 +28,9 @@ Board::Board(
     this->marketCards = marketCards;
 }
 
-std::vector<std::shared_ptr<Case>> Board::getNextCases(int nbSteps)
+std::vector<std::shared_ptr<Case>> Board::getNextCases(int nbSteps, std::shared_ptr<Player> player)
 {
-    return this->allCases->getNextCases(nbSteps);
+    return player->getCurrCase()->getNextCases(nbSteps);
 }
 
 void Board::init()
@@ -39,7 +39,7 @@ void Board::init()
     this->spellCards.shuffle();
     this->marketCards.shuffle();
     for (std::shared_ptr<Player> p : this->players) {
-        std::shared_ptr<Case> c = this->allCases->findCase(p->getCurrClass()->getStartingCaseName());
+        std::shared_ptr<Case> c = this->allCases->findCase(p->getClass()->getStartingCaseName());
 
         p->setCase(c);
     }
@@ -50,4 +50,14 @@ std::shared_ptr<Player> Board::getPlayer(size_t nb)
     if (nb - 1 > this->players.size())
         return nullptr;
     return this->players[nb - 1];
+}
+
+Adventures &Board::getAdventures()
+{
+    return this->adventureCards;
+}
+
+std::vector<std::shared_ptr<Card>> Board::draw(std::shared_ptr<Player> player)
+{
+    return this->adventureCards.draw(player->getCurrCase()->getDrawingCards());
 }

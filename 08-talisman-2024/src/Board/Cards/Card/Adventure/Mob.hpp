@@ -7,11 +7,11 @@ enum MobType {
     CRAFT
 };
 
-class MobCard : public Adventure {
+class Mob : public Adventure {
 protected:
     MobType type;
     int amount;
 
 public:
-    MobCard(std::string name, MobType type, int amount);
+    Mob(std::string name, MobType type, int amount);
 };

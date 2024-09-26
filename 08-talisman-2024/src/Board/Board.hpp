@@ -32,9 +32,11 @@ public:
         Spells &spellCards,
         Markets &marketCards
     );
-    std::vector<std::shared_ptr<Case>> getNextCases(int nbSteps);
+    std::vector<std::shared_ptr<Case>> getNextCases(int nbSteps, std::shared_ptr<Player> player);
     std::shared_ptr<Player> getPlayer(size_t nb);
+    Adventures &getAdventures();
     void init();
+    std::vector<std::shared_ptr<Card>> draw(std::shared_ptr<Player> player);
 };
 
 std::shared_ptr<Case> getClassicBoard();

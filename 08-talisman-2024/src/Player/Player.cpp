@@ -19,6 +19,7 @@ std::string Player::getName() const
 std::ostream& operator<<(std::ostream& os, const Player& p)
 {
     os << "name: " << p.getName();
+    os << " " << *p.getClass();
     if (p.getCurrCase())
         os << " case: {" << *p.getCurrCase() << "}";
     return os;
@@ -29,7 +30,7 @@ void Player::setCase(std::shared_ptr<Case> c)
     this->currCase = c;
 }
 
-std::shared_ptr<Class> Player::getCurrClass() const
+std::shared_ptr<Class> Player::getClass() const
 {
     return this->pclass;
 }

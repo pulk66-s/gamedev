@@ -20,17 +20,24 @@ static std::vector<std::shared_ptr<Player>> getPlayers()
     return players;
 }
 
+static void emulate(Board &board)
+{
+    std::shared_ptr<Player> player = board.getPlayer(1);
+    std::vector<std::shared_ptr<Case>> nexts = board.getNextCases(1, player);
+
+    player->setCase(nexts[0]);
+
+    std::vector<std::shared_ptr<Card>> cards = board.draw(player);
+}
+
 int main(void)
 {
     DefaultAdventures adventureCards;
     DefaultSpells spellCards;
     DefaultMarkets marketCards;
     Board board(getCases(), getPlayers(), adventureCards, spellCards, marketCards);
-    std::shared_ptr<Player> player = board.getPlayer(1);
 
     board.init();
-    if (!player)
-        std::cout << "no player" << std::endl;
-    std::cout << "end" << std::endl;
+    emulate(board);
     return 0;
 }

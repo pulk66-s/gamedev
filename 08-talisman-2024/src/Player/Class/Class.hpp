@@ -22,8 +22,8 @@ protected:
     int destiny = 3;
 
 public:
-    std::string getClassName() { return this->className; };
-    std::string getStartingCaseName() { return this->startingCaseName; };
+    std::string getClassName() const { return this->className; };
+    std::string getStartingCaseName() const { return this->startingCaseName; };
 
     void setMaxHp(int nb) { this->maxHp = nb; };
     int getMaxHp() const { return this->maxHp; };
@@ -61,3 +61,5 @@ public:
     int getDestiny() const { return this->destiny; };
     void addDestiny(int nb) { this->destiny += nb; };
 };
+
+std::ostream& operator<<(std::ostream& os, const Class &dt);

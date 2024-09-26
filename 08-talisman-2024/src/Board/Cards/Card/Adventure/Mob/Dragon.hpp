@@ -4,5 +4,5 @@
 
 class Dragon : public Mob {
 public:
-    Dragon(): Mob("Dragon", STRENGTH, 8) {};
+    Dragon(): Mob("Dragon", STRENGTH, 8) {}
 };

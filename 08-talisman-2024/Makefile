@@ -7,6 +7,7 @@ SRC		= src/main.cpp	 									\
 		src/Board/Cards/CardSet.cpp							\
 		src/Board/Cards/Cards.cpp							\
 		src/Board/Cards/Adventures.cpp						\
+		src/Board/Cards/Adventures/DefaultAdventures.cpp	\
 		src/Board/Cards/Spells.cpp							\
 		src/Board/Cards/Markets.cpp							\
 		src/Board/Cards/Card/Card.cpp						\
@@ -17,6 +18,7 @@ SRC		= src/main.cpp	 									\
 		src/Player/Player.cpp								\
 		src/Player/Class/Dwarf.cpp							\
 		src/Player/Class/Assassin.cpp						\
+		src/Player/Class/Class.cpp							\
 
 CFLAGS	= -W -Wall -Wextra -I./src
 OBJ		= $(SRC:.cpp=.o)

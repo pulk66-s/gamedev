@@ -14,12 +14,14 @@ private:
 protected:
     std::string name;
     std::unordered_map<Direction, std::shared_ptr<Case>> nexts = {};
+    int drawingCards = 0;
 
 public:
     Case();
     Case(std::string name, std::unordered_map<Direction, std::shared_ptr<Case>> nexts = {});
     Case(Case &c);
 
+    int getDrawingCards() const { return this->drawingCards; };
     std::string getName() const;
     void setNext(Direction dir, std::shared_ptr<Case> c);
     void setNext(Direction dir, Case c);

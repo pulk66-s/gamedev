@@ -4,5 +4,5 @@
 
 class Goblin : public Mob {
 public:
-    Goblin(): Mob("Goblin", STRENGTH, 2) {};
+    Goblin(): Mob("Goblin", STRENGTH, 2) {}
 };
