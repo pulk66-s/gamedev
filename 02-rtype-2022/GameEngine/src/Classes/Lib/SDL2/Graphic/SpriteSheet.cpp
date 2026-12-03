@@ -10,12 +10,9 @@ namespace RT::GE::Lib::SDL2::Graphic {
         this->nbSprite = nbSprite;
         this->pos = pos;
         this->srcDim = this->texture->getDim() / nbSprite;
-        std::cout << "texture dim " << this->texture->getDim() << std::endl;
         this->dim = dim;
         this->srcPos = this->currIndex * this->srcDim;
         this->src = {this->srcPos.x, this->srcPos.y, this->srcDim.x, this->srcDim.y};
-        std::cout << "Spritesheet init" << std::endl;
-        std::cout << "srcPos: " << this->srcPos << " srcDim: " << this->srcDim << std::endl;
     }
 
     void SpriteSheet::draw() {

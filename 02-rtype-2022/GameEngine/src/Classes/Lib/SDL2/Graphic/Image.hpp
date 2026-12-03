@@ -2,19 +2,25 @@
     #define __LIB_SDL2_IMAGE_HPP__
 
     #include "Lib/SDL2Namespace.hpp"
-    #include "Lib/SDL2/Renderer.hpp"
-    #include "Lib/SDL2/Event.hpp"
+    #include "Lib/SDL2/Graphic/Renderer.hpp"
+    #include "Lib/SDL2/Window/Event.hpp"
     #include "Lib/SDL2/Graphic/Texture.hpp"
     #include "Lib/SDL2/Graphic/SpriteManager.hpp"
     #include "Utils/Vector2.hpp"
-    #include <SDL2/SDL.h>
-    #include <SDL2/SDL_image.h>
+    #ifdef _WIN32
+        #include <SDL.h>
+        #include <SDL_image.h>
+    #else
+        #include <SDL2/SDL.h>
+        #include <SDL2/SDL_image.h>
+    #endif
+
     #include <string>
     #include <memory>
 
 class RT::GE::Lib::SDL2::Graphic::Image {
     private:
-    Event &event;
+    Window::Event &event;
     Renderer &renderer;
     std::string path;
     std::unique_ptr<Texture> texture;
@@ -23,7 +29,7 @@ class RT::GE::Lib::SDL2::Graphic::Image {
 
     public:
     Image(
-        Event &event,
+        Window::Event &event,
         Renderer &renderer,
         SpriteManager &spriteManager,
         std::string path,

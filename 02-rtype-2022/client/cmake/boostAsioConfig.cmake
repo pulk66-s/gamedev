@@ -1,0 +1,15 @@
+CMAKE_MINIMUM_REQUIRED(VERSION 3.11.2)
+
+if (NOT boostAsio_FOUND)
+  INCLUDE(FetchContent)
+
+  FetchContent_Declare(boostAsio URL https://boostorg.jfrog.io/artifactory/main/release/1.80.0/source/boost_1_80_0.tar.gz)
+  FetchContent_GetProperties(boostAsio)
+  if (NOT boostAsio_POPULATED)
+    SET(FETCHCONTENT_QUIET NO)
+    FetchContent_Populate(boostAsio)
+    SET(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+    ADD_SUBDIRECTORY(${boostAsio_SOURCE_DIR} ${boostAsio_BINARY_DIR})
+    SET(boostAsio_FOUND TRUE)
+  endif()
+endif()

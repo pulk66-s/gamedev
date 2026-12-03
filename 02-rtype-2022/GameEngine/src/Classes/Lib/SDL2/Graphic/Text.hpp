@@ -2,10 +2,15 @@
     #define __LIB_SDL2_TEXT_HPP__
 
     #include "Lib/SDL2Namespace.hpp"
-    #include "Lib/SDL2/Renderer.hpp"
+    #include "Lib/SDL2/Graphic/Renderer.hpp"
     #include "Utils/Vector2.hpp"
-    #include <SDL2/SDL.h>
-    #include <SDL2/SDL_ttf.h>
+    #ifdef _WIN32
+        #include <SDL.h>
+        #include <SDL_ttf.h>
+    #else
+        #include <SDL2/SDL.h>
+        #include <SDL2/SDL_ttf.h>
+    #endif
 
 class RT::GE::Lib::SDL2::Graphic::Text {
 

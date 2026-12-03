@@ -5,7 +5,6 @@ namespace RT::GE::Lib::SDL2::Graphic {
     Texture::Texture(Renderer &renderer, SpriteManager &spriteManager, std::string path) {
         std::shared_ptr<Graphic::Surface> surface = spriteManager.getSprite(path);
         this->texture = SDL_CreateTextureFromSurface(renderer.getRenderer(), surface->getSurface());
-        std::cout << "texture path: " << path << std::endl;
     }
 
     Texture::Texture(SDL_Texture *texture) {

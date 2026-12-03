@@ -3,6 +3,7 @@
 
     #include "ECSNamespace.hpp"
     #include <memory>
+    #include <string>
 
 class RT::GE::ECS::Components::AComponent {
 
@@ -11,6 +12,8 @@ class RT::GE::ECS::Components::AComponent {
 
     public:
     AComponent(std::string name = "");
+    std::string getName() const;
+    virtual ~AComponent() = default;
 
 };
 

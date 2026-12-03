@@ -6,4 +6,8 @@ namespace RT::GE::ECS::Components {
         this->name = name;
     }
 
+    std::string AComponent::getName() const {
+        return (this->name);
+    }
+
 }
