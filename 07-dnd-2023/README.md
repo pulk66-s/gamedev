@@ -23,8 +23,7 @@ characters, built solo in C++ with Dear ImGui on SDL2 over five days
 Needs `g++` (C++17), SDL2 (`sdl2-config`), nlohmann/json (headers in
 `/usr/include/nlohmann`) and Dear ImGui.
 
-`lib/imgui` was a git submodule (pinned at commit `46843b6`). The
-`.gitmodules` file was not kept, so clone ImGui into it by hand:
+Dear ImGui is not vendored. Clone it into `lib/imgui` (the version used was commit `46843b6`):
 
 ```bash
 git clone https://github.com/ocornut/imgui lib/imgui

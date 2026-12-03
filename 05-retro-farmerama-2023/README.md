@@ -27,4 +27,4 @@ make
 ./farmerama_retro
 ```
 
-`res/fonts/arial.ttf` is Microsoft's Arial font.
+The font is not included: put any TTF font at `res/fonts/arial.ttf` (or change the path in the code).

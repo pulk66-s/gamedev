@@ -47,6 +47,6 @@ The Makefile builds with `-fsanitize=address` and `-g3` by default.
 
 ## Assets
 
-The sprites in `res/sprites` were not drawn for this project, and their
-origin and licence are not documented. Treat them as placeholders and do not
-reuse them. `res/font/arial.ttf` is Microsoft's Arial font.
+Sprites and fonts are not included in this repository (the ones used during
+development were third-party assets). Add your own tiles under `res/sprites/` and a
+TTF font under `res/font/` to run the prototype.

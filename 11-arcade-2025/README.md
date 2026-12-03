@@ -39,5 +39,3 @@ make        # builds ./Arcatek, Bin/pacman.so and Bin/sdl2.so
 make run    # ./Arcatek -g Bin/pacman.so -d Bin/sdl2.so
 ```
 
-Note: the file named `res` at the root is a leftover Valgrind log, not a
-resource folder.
