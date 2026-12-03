@@ -1,0 +1,37 @@
+# Build outputs
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.dylib
+*.exe
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+_deps/
+
+# Rust
+target/
+
+# Project binaries
+01-prison-architect-2022/prisonArchitect
+02-rtype-2022/r-type_client
+02-rtype-2022/r-type_server
+05-retro-farmerama-2023/farmerama_retro
+07-dnd-2023/dnd
+08-talisman-2024/talisman
+09-arcade-kickoff-2025/kickoff/arcade
+11-arcade-2025/Arcatek
+12-pvz-2025/pvz
+
+# Debug / tooling
+vgcore.*
+*.dSYM/
+.vscode/
+.idea/
+.vs/
+.DS_Store

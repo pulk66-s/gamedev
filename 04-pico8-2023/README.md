@@ -1,3 +1,20 @@
+> **About this folder (English summary).** This is a beginner tutorial (in French) that
+> I wrote in February 2023 to teach 2D game making with the
+> [PICO-8](https://www.lexaloffle.com/pico-8.php) fantasy console and Lua.
+> It walks through an example side-scrolling platformer
+> (`jeux/exemple_plateformer.p8`): player physics with gravity, friction,
+> running, jumping and sliding, sprite animation, a camera that follows the
+> player, and a tile map. The movement code follows the structure of a
+> well-known community PICO-8 platformer tutorial.
+>
+> **PICO-8 is not included.** It is commercial software by Lexaloffle Games.
+> The tutorial below mentions a bundled `.zip`, which was removed from this
+> repository. Buy and download PICO-8 from
+> [lexaloffle.com](https://www.lexaloffle.com/pico-8.php) (or the
+> [itch.io page](https://itch.io/app/52122/pico-8)), then load the cart
+> with `load exemple_plateformer.p8` and `run`. The PNGs in `assets/` are
+> screenshots of PICO-8.
+
 # INTRODUCTION <a name="Introduction"></a>
 
 Tu as déja rêvé de faire ton propre jeu vidéo ? Et bien ce tuto est pour toi. Aujourd'hui on va apprendre à faire un jeu vidéo en 2D avec la librairie pico-8.
